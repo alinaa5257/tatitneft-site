@@ -433,8 +433,8 @@ b.textContent = c;
 b.onclick = () => { catF = c; savePrefs(); draw(); };
 cp.append(b);
 });
-const q = document.getElementById("q").value.toLowerCase();
-const sb = document.getElementById("srt").value;
+const q = (document.getElementById("q")?.value || "").toLowerCase();
+const sb = document.getElementById("srt")?.value || "def";
 let items = p.filter(i => (catF === "Все" || i.cat === catF) && (
 i.name.toLowerCase().includes(q) ||
 (i.code || "").toLowerCase().includes(q) ||
@@ -553,8 +553,8 @@ const pct = baseRevs.length ? Math.round((cnt / baseRevs.length) * 100) : 0;
 return '<div class="dist-row"><span style="width:26px">' + star + ' ★</span><div class="dist-bar"><div class="dist-fill" style="width:' + pct + '%"></div></div><span style="width:24px;text-align:right;color:var(--muted)">' + cnt + '</span></div>';
 }).join("");
 let l = [...baseRevs];
-const rf = document.getElementById("rF").value;
-const rq = document.getElementById("rq").value.toLowerCase();
+const rf = document.getElementById("rF")?.value || "all";
+const rq = (document.getElementById("rq")?.value || "").toLowerCase();
 if (rf === "pos") l = l.filter(x => x.rt >= 4);
 if (rf === "crit") l = l.filter(x => x.rt <= 3);
 if (rf === "norep") l = l.filter(x => !x.rep);
