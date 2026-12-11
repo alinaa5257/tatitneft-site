@@ -162,45 +162,53 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
         <div id="revList" style="max-height:440px;overflow-y:auto"></div>
       </div>
     </div>
-Каталог продуктов и сервисов
+</div>
 
+  <div class="modal" id="mRev">
+    <div class="mbox">
+      <h3 style="margin-top:0">Оставить отзыв</h3>
+      <select id="rProdSel"></select>
+      <input id="rAuth" placeholder="Ваше имя (например, Марат)">
+      <div class="stars-in" id="stBox">★★★★★</div>
+      <textarea id="rTxt" rows="3" placeholder="Ваш отзыв о работе сервиса..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn b-main" style="flex:1" onclick="saveRev()">Сохранить отзыв</button>
+        <button class="btn b-sec" onclick="closeModal('mRev')">Отмена</button>
+      </div>
+    </div>
+  </div>
 
+  <div class="modal" id="mProd">
+    <div class="mbox">
+      <h3 id="mpTitle" style="margin-top:0">Новая карточка товара</h3>
+      <input id="pName" placeholder="Название продукта / сервиса">
+      <select id="pCat">
+        <option value="Сервисы АЗС">Сервисы АЗС</option>
+        <option value="1С и АСУ">1С и АСУ</option>
+        <option value="ТАНЕКО">ТАНЕКО</option>
+        <option value="Корп. ПО">Корп. ПО</option>
+      </select>
+      <textarea id="pDesc" rows="3" placeholder="Краткое описание функционала..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn b-main" style="flex:1" onclick="saveProd()">Сохранить карточку</button>
+        <button class="btn b-sec" onclick="closeModal('mProd')">Отмена</button>
+      </div>
+    </div>
+  </div>
 
-Все отзывы
-Все товары
+  <div class="modal" id="mRep">
+    <div class="mbox">
+      <h3 style="margin-top:0">Ответ представителя ТатИТнефть</h3>
+      <textarea id="repT" rows="3" placeholder="Текст официального ответа..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn b-main" style="flex:1" onclick="saveRep()">Отправить ответ</button>
+        <button class="btn b-sec" onclick="closeModal('mRep')">Отмена</button>
+      </div>
+    </div>
+  </div>
 
-
-
-
-
-Все оценки
-4–5 ★
-1–3 ★
-Без ответа
-
-
-
-
-
-
-Оставить отзыв
-
-
-★★★★★
-
-СОХРАНИТЬ ОТЗЫВ
-Отмена
-Новая карточка товара
-
-Сервисы АЗС1С и АСУTANECOКорп. ПО
-
-СОХРАНИТЬ КАРТОЧКУ
-Отмена
-Ответ представителя ТатИТнефть
-
-ОТПРАВИТЬ ОТВЕТ
-Отмена
-↑ Наверх
+  <div class="toast" id="toast"></div>
+  <button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Наверх</button>
 <script> 
 const USERS = {
 "admin": {pass: "tatitneft", role: "admin", title: "Администратор"},"user":  {pass: "1234",      role: "user",  title: "Сотрудник Татнефть"}
