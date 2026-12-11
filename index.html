@@ -1,212 +1,115 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ООО ТатИТнефть — Модуль отзывов и карточек</title>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ООО ТатИТнефть — SQL Модуль</title>
 <style>
-:root{--bg:#0B0F17;--glass:rgba(20,27,38,.78);--card:rgba(26,34,48,.88);--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,.1);--pri:#10B981;--accent:#2563EB;--hero:linear-gradient(180deg,rgba(11,15,23,.35),#0B0F17),url('https://unsplash.com')}
-body.forest{--bg:#071912;--glass:rgba(10,36,26,.82);--card:rgba(13,46,33,.88);--pri:#34D399;--accent:#059669;--hero:linear-gradient(180deg,rgba(7,25,18,.4),#071912),url('https://unsplash.com')}
-body.light{--bg:#F1F5F9;--glass:rgba(255,255,255,.9);--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--border:rgba(0,0,0,.1);--pri:#007A3D;--accent:#007A3D;--hero:linear-gradient(180deg,rgba(241,245,249,.6),#F1F5F9),url('https://unsplash.com')}
-*{box-sizing:border-box}
-body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;transition:.3s}
-.hero{background:var(--hero) center/cover no-repeat;padding:18px 24px 38px;border-bottom:1px solid var(--border)}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;max-width:1240px;margin:0 auto}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{background:var(--glass);backdrop-filter:blur(10px);color:var(--text);border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;font-weight:600;transition:.2s}
-.pill.on,.pill:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
-.brand{text-align:center;margin:26px 0 8px}
-.brand h1{margin:0;font-size:36px;letter-spacing:1px;font-weight:800}
-.brand p{margin:6px 0 0;color:var(--muted);font-size:12.5px;letter-spacing:.6px;text-transform:uppercase}
-.wrap{max-width:1240px;margin:-22px auto 30px;padding:0 16px}
-.bar{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.bar input{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none;min-width:170px}
-.btn-main{background:var(--accent);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:bold;font-size:12.5px;cursor:pointer;margin-left:auto}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
-.sec-head h2{margin:0;font-size:18px;font-weight:700}
-.row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;transition:.2s}
-.row:hover{border-color:var(--pri);transform:translateY(-1px)}
-.row.active{border:1.5px solid var(--pri);background:rgba(16,185,129,.1)}
-.ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:#fff}.rate-val{font-weight:800;font-size:16px;color:var(--pri);text-align:right}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:18px}
-.ccard{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);min-height:130px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center;cursor:pointer}
-.ccard::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,23,.4),rgba(11,15,23,.92))}
-.ccard *{position:relative;z-index:1;color:#fff}
-.pbar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;margin-top:8px}
-.pfill{height:100%;background:var(--pri)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
-.kpi small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.kpi h3{margin:8px 0 4px;font-size:26px}
-.rev-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
-.rev{border-bottom:1px solid var(--border);padding:10px 0}
-.rev:last-child{border:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);justify-content:center;align-items:center;padding:15px;z-index:100}
-.mcard{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:20px;width:100%;max-width:400px}
-.mcard input,.mcard select,.mcard textarea{width:100%;padding:9px;margin:6px 0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
-.stars{display:flex;gap:6px;font-size:26px;cursor:pointer;margin:4px 0 10px}
-.stars span{color:var(--muted)}.stars span.on{color:#F59E0B}
-#toast{position:fixed;bottom:18px;right:18px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:8px;font-weight:bold;font-size:13px;display:none;z-index:200}
-</style>
-</head>
-<body onload="initPortal()">
-<div class="hero">
-  <div class="topbar">
-    <div class="pills" id="themeBar">
-      <button class="pill on" data-th="">🌑 Ночь</button>
-      <button class="pill" data-th="forest">🌲 Татнефть</button>
-      <button class="pill" data-th="light">☀️ Светлая</button>
-    </div>
-    <div class="pills">
-      <button class="pill" id="btnSim">🎲 Авто-тест</button>
-      <button class="pill" id="btnCsv">📊 Excel</button>
-      <button class="pill" id="btnNewP">+ Карточка</button>
-      <button class="pill" id="btnRst">Сброс</button>
-    </div>
-  </div>
-  <div class="brand">
-    <h1>ООО ТатИТнефть</h1>
-    <p>Интеграция модуля отзывов и рейтингов с карточкой товара</p>
+{% if theme == 'light' %}
+:root{--bg:#F1F5F9;--card:#FFF;--text:#0F172A;--muted:#64748B;--brd:#CBD5E1;--sub:#F8FAFC;--pri:#007A3D;--bdg:#DCFCE7}
+{% else %}
+:root{--bg:#0B0F17;--card:#161E2E;--text:#F8FAFC;--muted:#94A3B8;--brd:#283548;--sub:#1E293B;--pri:#10B981;--bdg:#064E3B}
+{% endif %}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
+.top{background:#005A2B;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.wrap{max-width:1200px;margin:18px auto;padding:0 15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi,.box{background:var(--card);padding:15px;border-radius:12px;border:1px solid var(--brd)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.ccard{position:relative;border-radius:12px;overflow:hidden;min-height:105px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center;text-decoration:none;color:#fff;border:2px solid transparent}
+.ccard.on{border-color:#10B981}.ccard::before{content:'';position:absolute;inset:0;background:rgba(11,15,23,.68)}.ccard *{position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.pcard{background:var(--sub);border:1px solid var(--brd);border-radius:10px;padding:12px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--pri);color:#fff;text-decoration:none;border:none;padding:7px 11px;border-radius:7px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.btn-s{background:rgba(255,255,255,.2);color:#fff}.btn-d{background:#EF4444;padding:4px 8px;font-size:11px}
+.bdg{background:var(--bdg);color:var(--pri);padding:3px 8px;border-radius:10px;font-weight:bold;font-size:12px}
+.rev{background:var(--sub);border:1px solid var(--brd);padding:11px;border-radius:10px;margin-bottom:9px}
+.rep{margin-top:6px;padding:6px 9px;border-left:3px solid var(--pri);background:var(--bdg);border-radius:4px;font-size:12px}
+input,select,textarea{width:100%;padding:7px;margin:4px 0 9px;border:1px solid var(--brd);border-radius:6px;background:var(--sub);color:var(--text)}
+</style></head><body>
+<div class="top">
+  <div><b style="font-size:17px">ООО «ТатИТнефть» | SQL-модуль отзывов и карточек</b><br><small>База данных SQLite3 • Все изменения сохраняются</small></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="btn btn-s" href="/?theme=dark&cat={{cat}}&q={{q}}&sort={{sort}}">🌑 Ночь</a>
+    <a class="btn btn-s" href="/?theme=light&cat={{cat}}&q={{q}}&sort={{sort}}">☀️ Светлая</a>
+    <a class="btn btn-s" href="/sim?theme={{theme}}">🎲 Авто-тест</a>
+    <a class="btn btn-s" href="/csv">📊 Excel</a>
+    <a class="btn btn-s" href="/reset?theme={{theme}}">Сброс БД</a>
   </div>
 </div>
-
 <div class="wrap">
-  <div class="bar">
-    <input id="q" placeholder="🔍 Поиск продукта...">
-    <div class="pills" id="catPills"></div>
-    <button class="btn-main" id="btnOpenR">+ ДОБАВИТЬ ОТЗЫВ</button>
-  </div>
-
-  <div class="sec-head"><h2>Карточки продуктов и сервисов</h2><small id="cntLbl" style="color:var(--muted)"></small></div>
-  <div id="prodList"></div>
-
-  <div class="sec-head"><h2>Разбивка по категориям</h2></div>
-  <div class="cat-grid" id="catGrid"></div>
-
   <div class="kpis">
-    <div class="kpi"><small>Всего карточек</small><h3 id="k1">0</h3><small>В едином каталоге</small></div>
-    <div class="kpi"><small>Средний рейтинг</small><h3 id="k2">0.0 ★</h3><small>Интегрированный балл</small></div>
-    <div class="kpi"><small>Лидер рейтинга</small><h3 id="k3" style="font-size:18px">—</h3><small id="k3s">Нет оценок</small></div>
-    <div class="kpi"><small>Всего отзывов</small><h3 id="k4">0</h3><small>Синхронизировано</small></div>
+    <div class="kpi"><small style="color:var(--muted)">📦 Карточек</small><h2 style="margin:4px 0 0">{{totals.p}}</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">⭐ Средний рейтинг</small><h2 style="margin:4px 0 0">{{totals.avg}} ★</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">💬 Отзывов</small><h2 style="margin:4px 0 0">{{totals.r}}</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">✅ Ответов</small><h2 style="margin:4px 0 0">{{totals.rep}}</h2></div>
   </div>
-
-  <div class="rev-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h3 id="rt" style="margin:0;font-size:16px">Последние отзывы пользователей</h3><button class="pill" id="bAll" style="display:none">Показать все</button>
+  <div class="cats">
+    {% for c in cstats %}
+    <a class="ccard {% if cat==c.name %}on{% endif %}" style="background-image:url('{{c.img}}')" href="/?theme={{theme}}&cat={{'all' if cat==c.name else c.name}}&q={{q}}&sort={{sort}}">
+      <b>{{c.name}}</b><div><div style="font-size:22px;font-weight:bold">{{c.avg}} ★</div><small>{{c.cnt}} отзывов</small></div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h3 style="margin-top:0">Каталог продуктов ({{prods|length}})</h3>
+      <form method="get" action="/" style="display:flex;gap:6px;margin-bottom:12px">
+        <input type="hidden" name="theme" value="{{theme}}">
+        <input name="q" value="{{q}}" placeholder="🔍 Поиск..." style="flex:2;margin:0">
+        <select name="sort" style="flex:1;margin:0">
+          <option value="id" {% if sort=='id' %}selected{% endif %}>По умолчанию</option>
+          <option value="rate" {% if sort=='rate' %}selected{% endif %}>Высокий рейтинг</option>
+          <option value="revs" {% if sort=='revs' %}selected{% endif %}>Больше отзывов</option>
+        </select>
+        <button class="btn" type="submit">Найти</button>
+      </form>
+      {% for p in prods %}
+      <div class="pcard">
+        <div style="display:flex;justify-content:space-between;gap:8px">
+          <div>
+            <small style="color:var(--pri);font-weight:bold">{{p.code}} • {{p.category}}</small><br>
+            <a href="/?theme={{theme}}&cat={{cat}}&q={{q}}&sort={{sort}}&pid={{p.id}}" style="font-weight:bold;color:inherit;text-decoration:none;font-size:15px">{{p.name}}</a>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px">{{p.description}}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <span class="bdg">{{p.avg}} ★</span>
+            <div style="font-size:11.5px;color:var(--muted);margin:4px 0">Отзывов: {{p.cnt}}</div>
+            <form method="post" action="/del_p/{{p.id}}"><input type="hidden" name="theme" value="{{theme}}"><button class="btn btn-d" type="submit">✕</button></form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <hr style="border:none;border-top:1px solid var(--brd);margin:14px 0">
+      <h4 style="margin:0 0 6px">+ Добавить карточку в SQL</h4>
+      <form method="post" action="/add_p">
+        <input type="hidden" name="theme" value="{{theme}}">
+        <input name="name" placeholder="Название продукта" required>
+        <select name="category">{% for k in cats %}<option>{{k}}</option>{% endfor %}</select>
+        <input name="description" placeholder="Описание" required>
+        <button class="btn" type="submit">Создать</button>
+      </form>
     </div>
-    <div id="revList"></div>
+    <div class="box">
+      <h3 style="margin-top:0">Оставить отзыв</h3>
+      <form method="post" action="/add_r">
+        <input type="hidden" name="theme" value="{{theme}}">
+        <select name="product_id">{% for p in all_p %}<option value="{{p.id}}" {% if pid==p.id %}selected{% endif %}>{{p.name}}</option>{% endfor %}</select>
+        <input name="author" placeholder="Ваше имя" required>
+        <select name="rating"><option value="5">5 ★ — Отлично</option><option value="4">4 ★ — Хорошо</option><option value="3">3 ★ — Нормально</option><option value="2">2 ★ — Плохо</option><option value="1">1 ★ — Ужасно</option></select>
+        <textarea name="comment" rows="2" placeholder="Текст отзыва..." required></textarea>
+        <button class="btn" style="width:100%" type="submit">Опубликовать</button>
+      </form>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px">
+        <h4 style="margin:0">Отзывы ({{revs|length}})</h4>
+        {% if pid %}<a class="btn" style="padding:3px 8px;font-size:11px" href="/?theme={{theme}}&cat={{cat}}&q={{q}}&sort={{sort}}">Все</a>{% endif %}
+      </div>
+      {% for r in revs %}
+      <div class="rev">
+        <div style="display:flex;justify-content:space-between"><b>{{r.author}}</b><div><b style="color:#F59E0B">{{r.rating}} ★</b> <form style="display:inline" method="post" action="/del_r/{{r.id}}"><input type="hidden" name="theme" value="{{theme}}"><button class="btn btn-d" type="submit">✕</button></form></div></div><small style="color:var(--pri)">{{r.pname}} • {{r.created_at}}</small>
+        <p style="margin:5px 0;font-size:13px">{{r.comment}}</p>
+        {% if r.reply %}<div class="rep"><b>Ответ ТатИТнефть:</b> {{r.reply}}</div>{% else %}
+        <form method="post" action="/rep_r/{{r.id}}" style="display:flex;gap:4px;margin-top:5px"><input type="hidden" name="theme" value="{{theme}}"><input name="reply" placeholder="Ответить..." style="margin:0;padding:4px;font-size:12px" required><button class="btn" style="padding:4px 8px;font-size:11px" type="submit">ОК</button></form>{% endif %}
+        <form style="margin-top:6px" method="post" action="/lk_r/{{r.id}}"><input type="hidden" name="theme" value="{{theme}}"><button class="btn" style="padding:3px 8px;font-size:11px" type="submit">👍 {{r.likes}}</button></form>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </div>
-
-<div class="modal" id="mR"><div class="mcard">
-  <h3 id="mRT" style="margin-top:0">Оставить отзыв</h3>
-  <input id="ra" placeholder="Ваше имя (например, Рустем Галеев)">
-  <div class="stars" id="sBox"><span data-v="1" class="on">★</span><span data-v="2" class="on">★</span><span data-v="3" class="on">★</span><span data-v="4" class="on">★</span><span data-v="5" class="on">★</span></div>
-  <textarea id="rx" rows="3" placeholder="Напишите ваш отзыв..."></textarea>
-  <button class="btn-main" style="width:100%" id="btnPubR">ОПУБЛИКОВАТЬ</button>
-  <button class="pill" style="width:100%;margin-top:8px" data-cls="1">Отмена</button>
-</div></div>
-
-<div class="modal" id="mP"><div class="mcard">
-  <h3 style="margin-top:0">Новая карточка товара</h3>
-  <input id="pn" placeholder="Название продукта или сервиса">
-  <select id="pc"><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select>
-  <textarea id="pd" rows="2" placeholder="Краткое описание"></textarea>
-  <button class="btn-main" style="width:100%" id="btnSaveP">СОЗДАТЬ КАРТОЧКУ</button>
-  <button class="pill" style="width:100%;margin-top:8px" data-cls="1">Отмена</button>
-</div></div>
-
-<div id="toast"></div>
-
-<img src="" style="display:none" onerror="
-window.initPortal=function(){
-const catMeta={
-'Сервисы АЗС':{ic:'⛽',bg:'#059669',img:'https://unsplash.com'},
-'1С и АСУ':{ic:'⚙️',bg:'#2563EB',img:'https://unsplash.com'},
-'TANECO':{ic:'🛢️',bg:'#D97706',img:'https://unsplash.com'},
-'Корп. ПО':{ic:'💻',bg:'#7C3AED',img:'https://unsplash.com'}
-};
-const iP=[
-{id:1,cat:'Сервисы АЗС',name:'Мобильное приложение АЗС Татнефть',desc:'Бесконтактная оплата топлива и бонусная программа'},
-{id:2,cat:'1С и АСУ',name:'Модуль 1С:УАТ Нефтесервис',desc:'Учёт путевых листов, ГСМ и мониторинг спецтехники'},
-{id:3,cat:'TANECO',name:'Моторное масло TANECO Premium 5W-40',desc:'Синтетическое моторное масло для двигателей'},
-{id:4,cat:'Корп. ПО',name:'Корпоративный портал ИТ-поддержки',desc:'Единое окно заявок сотрудников ООО ТатИТнефть'}
-];
-const iR=[
-{id:101,pid:1,a:'Рустем Галеев',rt:5,t:'Удобно заправляться не выходя из машины, бонусы начисляются мгновенно.',dt:'11.12.2026'},
-{id:102,pid:1,a:'Елена Соколова',rt:4,t:'Отличное приложение, работает стабильно на всех АЗС.',dt:'10.12.2026'},
-Используйте код с осторожностью.
-{id:103,pid:2,a:'Марат Хабибуллин',rt:5,t:'Обработка путевых листов ускорилась в 3 раза.',dt:'09.12.2026'},
-{id:104,pid:3,a:'Дмитрий Волков',rt:5,t:'Отличный запуск двигателя в сильные морозы.',dt:'08.12.2026'},
-{id:105,pid:4,a:'Алина Миннуллина',rt:5,t:'Понятный интерфейс, ИТ-заявки решаются очень быстро.',dt:'07.12.2026'}
-];
-let p=JSON.parse(localStorage.getItem('tit_v2_p'))||JSON.parse(JSON.stringify(iP));
-let r=JSON.parse(localStorage.getItem('tit_v2_r'))||JSON.parse(JSON.stringify(iR));
-let cur=null,catF='Все',rVal=5;
-const $=id=>document.getElementById(id);
-const el=(t,c,tx)=>{const n=document.createElement(t);if(c)n.className=c;if(tx!==undefined)n.textContent=tx;return n;};
-const msg=t=>{const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200);};
-const save=()=>{localStorage.setItem('tit_v2_p',JSON.stringify(p));localStorage.setItem('tit_v2_r',JSON.stringify(r));};
-const st=id=>{const l=r.filter(x=>x.pid===id);return l.length?{a:Number((l.reduce((s,x)=>s+x.rt,0)/l.length).toFixed(1)),c:l.length}:{a:0,c:0};};
-const pStar=v=>{rVal=v;document.querySelectorAll('#sBox span').forEach(s=>s.classList.toggle('on',+s.dataset.v<=v));};
-const cls=()=>{$('mR').style.display='none';$('mP').style.display='none';};
-const openR=id=>{cur=id;pStar(5);const pr=p.find(x=>x.id===id);$('mRT').textContent='Отзыв: '+(pr?pr.name:'');$('mR').style.display='flex';};
-function draw(){
-const cp=$('catPills');cp.innerHTML='';['Все',...Object.keys(catMeta)].forEach(c=>{const b=el('button','pill'+(catF===c?' on':''),c);b.onclick=()=>{catF=c;draw();};cp.append(b);});
-const q=$('q').value.toLowerCase();
-const items=p.filter(i=>(catF==='Все'||i.cat===catF)&&i.name.toLowerCase().includes(q)).map(i=>({...i,st:st(i.id)}));
-$('cntLbl').textContent=items.length+' записей';
-const pl=$('prodList');pl.innerHTML='';
-items.forEach(i=>{
-const m=catMeta[i.cat]||catMeta['Корп. ПО'],x=i.st;
-const row=el('div','row'+(cur===i.id?' active':''));row.onclick=()=>{cur=i.id;draw();};
-const lf=el('div');lf.style.cssText='display:flex;align-items:center;gap:12px';
-const ic=el('div','ico',m.ic);ic.style.background=m.bg;
-const inf=el('div'),ds=el('div','',i.cat+' • '+i.desc);ds.style.cssText='font-size:12px;color:var(--muted)';
-inf.append(el('b','',i.name),ds);lf.append(ic,inf);
-const rt=el('div');rt.style.cssText='display:flex;align-items:center;gap:12px';
-const rv=el('div','rate-val',x.c?x.a+' ★':'—'),sub=el('div','',x.c+' отз.');sub.style.cssText='font-size:11px;color:var(--muted);font-weight:normal';rv.append(sub);
-const bt=el('button','pill','+ Отзыв');bt.onclick=e=>{e.stopPropagation();openR(i.id);};
-rt.append(rv,bt);row.append(lf,rt);pl.append(row);
-});
-const cg=$('catGrid');cg.innerHTML='';
-Object.keys(catMeta).forEach(c=>{
-const m=catMeta[c],cIds=p.filter(x=>x.cat===c).map(x=>x.id),cr=r.filter(x=>cIds.includes(x.pid));
-const avg=cr.length?(cr.reduce((a,b)=>a+b.rt,0)/cr.length).toFixed(1):'0.0',pct=Math.round((Number(avg)/5)*100);
-const cd=el('div','ccard');cd.style.backgroundImage='url('+m.img+')';cd.onclick=()=>{catF=c;draw();};
-const sm=el('small','',c);sm.style.cssText='text-transform:uppercase;opacity:.85;letter-spacing:.5px';
-const bt=el('div'),big=el('div','',avg+' ★');big.style.cssText='font-size:26px;font-weight:800';
-const pb=el('div','pbar'),pf=el('div','pfill');pf.style.width=pct+'%';pb.append(pf);
-bt.append(big,el('small','',cr.length+' отзывов в категории'),pb);cd.append(sm,bt);cg.append(cd);
-});
-$('k1').textContent=p.length;$('k4').textContent=r.length;
-const allAvg=r.length?(r.reduce((a,b)=>a+b.rt,0)/r.length).toFixed(1):'0.0';
-$('k2').textContent=allAvg+' ★';
-const sorted=[...items].sort((a,b)=>b.st.a-a.st.a);
-if(sorted.length&&sorted[0].st.c){$('k3').textContent=sorted[0].name;$('k3s').textContent=sorted[0].st.a+' ★ ('+sorted[0].st.c+' отз.)';}
-const ap=p.find(x=>x.id===cur);
-$('rt').textContent=ap?'Отзывы: '+ap.name:'Последние отзывы пользователей';
-$('bAll').style.display=ap?'inline-block':'none';
-const rl=$('revList');rl.innerHTML='';
-(cur?r.filter(x=>x.pid===cur):r).slice().reverse().forEach(v=>{
-const pr=p.find(x=>x.id===v.pid),dv=el('div','rev'),hd=el('div');hd.style.cssText='display:flex;justify-content:space-between';
-const stB=el('b','',v.rt+' ★');stB.style.color='#F59E0B';hd.append(el('b','',v.a),stB);
-const sm=el('small','',(pr?pr.name:'')+' • '+v.dt);sm.style.color='var(--pri)';
-const tx=el('p','',v.t);tx.style.cssText='margin:6px 0 0;font-size:13.5px';
-dv.append(hd,sm,tx);rl.append(dv);
-});
-}
-document.querySelectorAll('#themeBar .pill').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.th;document.querySelectorAll('#themeBar .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
-$('btnSim').onclick=()=>{const pr=p[Math.floor(Math.random()*p.length)],names=['Айрат Сафин','Гульназ Валиева','Ильдар Закиров'];r.push({id:Date.now(),pid:pr.id,a:names[Math.floor(Math.random()*names.length)],rt:5,t:'Интеграция работает отлично, данные обновляются сразу.',dt:new Date().toLocaleDateString('ru-RU')});save();draw();msg('Добавлен отзыв к «'+pr.name+'»');};
-$('btnCsv').onclick=()=>{let c='\uFEFFНаименование;Категория;Рейтинг;Отзывы\n';p.forEach(i=>{const x=st(i.id);c+=i.name+';'+i.cat+';'+x.a+';'+x.c+'\n';});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8;'}));a.download='tatitneft_report.csv';a.click();msg('Отчёт Excel скачан');};$('btnNewP').onclick=()=>{$('mP').style.display='flex';};
-$('btnRst').onclick=()=>{localStorage.removeItem('tit_v2_p');localStorage.removeItem('tit_v2_r');p=JSON.parse(JSON.stringify(iP));r=JSON.parse(JSON.stringify(iR));cur=null;catF='Все';draw();msg('Данные сброшены');};
-$('btnOpenR').onclick=()=>openR(cur||p[0].id);
-$('bAll').onclick=()=>{cur=null;draw();};
-$('q').oninput=draw;
-$('btnPubR').onclick=()=>{const t=$('rx').value.trim();if(!t)return alert('Введите текст отзыва');r.push({id:Date.now(),pid:cur,a:$('ra').value.trim()||'Сотрудник Татнефть',rt:rVal,t:t,dt:new Date().toLocaleDateString('ru-RU')});save();$('rx').value='';cls();draw();msg('Отзыв опубликован!');};
-$('btnSaveP').onclick=()=>{const n=$('pn').value.trim();if(!n)return alert('Введите название');p.push({id:Date.now(),cat:$('pc').value,name:n,desc:$('pd').value.trim()||'Сервис компании'});save();$('pn').value='';$('pd').value='';cls();draw();msg('Карточка добавлена!');};
-document.querySelectorAll('[data-cls]').forEach(b=>b.onclick=cls);
-document.querySelectorAll('#sBox span').forEach(s=>s.onclick=()=>pStar(+s.dataset.v));
-draw();
-};initPortal();
-">
+</body></html>
