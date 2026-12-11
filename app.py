@@ -156,3 +156,10 @@ def export_csv():
 if __name__ == "__main__":
     init_db()
     app.run(debug=True, port=5000)
+document.getElementById("revList").innerHTML = l.slice().reverse().map(v => {
+    const pr = p.find(x => x.id === v.pid), rp = v.rep ? `<div class="rep"><b>Ответ ТатИТнефть:</b> ${v.rep}</div>` : "";
+    return `<div class="rev"><div style="display:flex;justify-content:space-between"><b>${v.a}</b><div><b style="color:#F59E0B">${v.rt} ★</b> <button class="pill" style="padding:2px 7px;color:#EF4444" onclick="delR(${v.id})">✕</button></div></div><small style="color:var(--pri)">${pr ? pr.name : ""} • ${v.dt}</small><p style="margin:6px 0;font-size:13.5px">${v.t}</p>${rp}<div style="display:flex;gap:6px;margin-top:6px"><button class="pill" style="padding:3px 9px" onclick="lkR(${v.id})">👍 ${v.lk || 0}</button><button class="pill" style="padding:3px 9px" onclick="openRep(${v.id})">Ответить</button></div></div>`;
+  }).join("");
+}
+
+draw();
