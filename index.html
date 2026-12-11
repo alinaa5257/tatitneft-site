@@ -164,16 +164,16 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
     </div>
 </div>
 
-  <div class="modal" id="mRev">
+ <div class="modal" id="mR">
     <div class="mbox">
-      <h3 style="margin-top:0">Оставить отзыв</h3>
+      <h3 id="mRT" style="margin-top:0">Оставить отзыв</h3>
       <select id="rProdSel"></select>
-      <input id="rAuth" placeholder="Ваше имя (например, Марат)">
+      <input id="ra" placeholder="Ваше имя (например, Марат)">
       <div class="stars-in" id="stBox">★★★★★</div>
-      <textarea id="rTxt" rows="3" placeholder="Ваш отзыв о работе сервиса..."></textarea>
+      <textarea id="rx" rows="3" placeholder="Ваш отзыв о работе сервиса..."></textarea>
       <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn b-main" style="flex:1" onclick="saveRev()">Сохранить отзыв</button>
-        <button class="btn b-sec" onclick="closeModal('mRev')">Отмена</button>
+        <button class="btn b-main" style="flex:1" onclick="saveR()">Сохранить отзыв</button>
+        <button class="btn b-sec" onclick="cls()">Отмена</button>
       </div>
     </div>
   </div>
