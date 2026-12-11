@@ -365,11 +365,11 @@ if (v) v.lk = (v.lk || 0) + 1;
 save(); draw();
 }function expCSV() {
 let c = "\uFEFFСВОДКА ПО ПРОДУКТАМ\nКод;Наименование;Категория;Рейтинг;Кол-во отзывов\n";
-p.forEach(i => { const x = st(i.id); c += ${i.code};"${i.name}";${i.cat};${x.a};${x.c}\n; });
+p.forEach(i => { const x = st(i.id); c += i.code + ';"' + i.name + '";' + i.cat + ';' + x.a + ';' + x.c + '\n'; });
 c += "\nДЕТАЛИЗАЦИЯ ОТЗЫВОВ\nДата;Продукт;Автор;Оценка;Текст отзыва;Ответ компании\n";
 r.forEach(v => {
 const pr = p.find(x => x.id === v.pid);
-c += ${v.dt};"${pr ? pr.name : ""}";"${v.a}";${v.rt};"${v.t.replace(/"/g,'""')}";"${(v.rep||"").replace(/"/g,'""')}"\n;
+c += v.dt + ';"' + (pr ? pr.name : "") + '";"' + v.a + '";' + v.rt + ';"' + v.t.replace(/"/g,'""') + '";"' + (v.rep||"").replace(/"/g,'""') + '"\n';
 });
 const a = document.createElement("a");
 a.href = URL.createObjectURL(new Blob([c], {type: "text/csv;charset=utf-8;"}));
