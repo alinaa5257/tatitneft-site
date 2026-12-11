@@ -3,49 +3,69 @@
 :root{--bg:#F1F5F9;--card:#FFF;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--sub:#F8FAFC;--act:#ECFDF5;--sec:#E2E8F0;--sect:#1E293B;--pri:#007A3D;--bdg:#DCFCE7}
 body.dark{--bg:#0B1120;--card:#1E293B;--text:#F8FAFC;--muted:#94A3B8;--border:#334155;--sub:#0F172A;--act:#064E3B;--sec:#334155;--sect:#F1F5F9;--pri:#10B981;--bdg:#064E3B}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;transition:.2s}
-.top{background:var(--card);padding:12px 20px;border-bottom:3px solid var(--pri);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.logo{display:flex;align-items:center;gap:10px}
-.dot{font-size:11px;color:var(--pri);background:var(--bdg);padding:2px 8px;border-radius:10px;font-weight:bold}
-.wrap{max-width:1200px;margin:16px auto;padding:0 14px}
+.hero{background:linear-gradient(90deg,rgba(0,55,28,.93),rgba(0,122,61,.85)),url('https://unsplash.com') center/cover;color:#fff;padding:16px 22px}
+.top{max-width:1260px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:12px}
+.dot{font-size:11px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:12px;font-weight:bold;display:inline-block;margin-top:3px}
+.wrap{max-width:1260px;margin:16px auto;padding:0 14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
 .kpi,.box{background:var(--card);padding:15px;border-radius:12px;border:1px solid var(--border)}
-.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.cchart{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.ctile{position:relative;border-radius:12px;padding:14px;min-height:82px;color:#fff;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden}
+.ctile::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.45),rgba(15,23,42,.88))}
+.ctile *{position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 button{background:var(--pri);color:#fff;border:none;padding:7px 11px;border-radius:7px;cursor:pointer;font-weight:bold;font-size:12.5px}
 button.sec{background:var(--sec);color:var(--sect)}
 button.mini{padding:4px 7px;font-size:11.5px}
 button.del{background:transparent;color:#EF4444;padding:3px 6px;font-size:12px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
 .pcard{background:var(--sub);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .pcard.active{border:2px solid var(--pri);background:var(--act)}
-.pcover{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff}
+.pcover{height:98px;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;color:#fff}
+.pcode{background:rgba(0,0,0,.6);padding:3px 8px;border-radius:8px;font-size:11px;font-weight:bold}
 .pbody{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left}
 .plink{cursor:pointer;color:var(--text)}.plink:hover{color:var(--pri);text-decoration:underline}
 .badge{background:var(--bdg);color:var(--pri);padding:3px 8px;border-radius:10px;font-weight:bold}
+.tbdg{background:#FEF3C7;color:#B45309;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:bold}
 .rev{background:var(--sub);border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:8px}
+.rev.pinned{border-left:4px solid #F59E0B}
+.tpill{display:inline-block;font-size:10.5px;background:var(--bdg);color:var(--pri);padding:2px 6px;border-radius:5px;margin:3px 4px 0 0;font-weight:600}
+.tpick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.tbtn{background:var(--sec);color:var(--sect);padding:4px 8px;border-radius:6px;font-size:11.5px;cursor:pointer}
+.tbtn.on{background:var(--bdg);color:var(--pri);font-weight:bold}
 .rep{margin-top:6px;padding:6px 8px;border-left:3px solid var(--pri);background:var(--bdg);border-radius:4px;font-size:12px}
 .bars{background:var(--sub);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:10px}
 .bline{display:flex;align-items:center;gap:6px;font-size:11.5px;margin:3px 0}
-.bbg{flex:1;height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+.bbg{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.bars .bbg{background:var(--border)}
 .bfill{height:100%;background:#F59E0B}
 .tbar{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;padding:15px;z-index:100}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);justify-content:center;align-items:center;padding:15px;z-index:100}
 .mcard{background:var(--card);color:var(--text);padding:18px;border-radius:12px;width:100%;max-width:380px;border:1px solid var(--border)}
 input,select,textarea{width:100%;padding:7px;margin:4px 0 9px;border:1px solid var(--border);border-radius:6px;box-sizing:border-box;background:var(--sub);color:var(--text)}
 .stars{display:flex;gap:5px;font-size:24px;cursor:pointer;margin:3px 0 8px}
 .stars span{color:var(--border)}.stars span.on{color:#F59E0B}
 #toast{position:fixed;bottom:18px;right:18px;background:var(--pri);color:#fff;padding:9px 16px;border-radius:8px;font-weight:bold;font-size:12.5px;display:none;z-index:200}
+@media print{.hero button,.tbar,#rF,button{display:none!important}}
 </style></head><body>
-<div class="top">
-<div class="logo"><div style="width:36px;height:36px;border-radius:9px;background:#007A3D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold">ТИТ</div>
-<div><b style="color:var(--pri);font-size:16px;display:block">ООО «ТатИТнефть» | Модуль карточек и отзывов</b><span class="dot" id="kpiGoal">● Интеграция активна</span></div></div>
+<div class="hero"><div class="top">
+<div class="logo"><div style="width:40px;height:40px;border-radius:10px;background:#fff;color:#007A3D;display:flex;align-items:center;justify-content:center;font-weight:900">ТИТ</div>
+<div><b style="font-size:17px;display:block">ООО «ТатИТнефть» | Витрина карточек и отзывов</b><span class="dot" id="kpiGoal">● Интеграция активна</span></div></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="sec" id="vBtn" onclick="togView()">📋 Таблица</button>
 <button class="sec" onclick="simRev()">🎲 Авто-тест</button>
+<button class="sec" onclick="shQR()">📱 QR-код</button>
 <button class="sec" id="thBtn" onclick="togTheme()">🌙 Тёмная</button>
+<button class="sec" onclick="window.print()">🖨️ Печать</button>
 <button class="sec" onclick="expCSV()">📊 Excel</button>
+<button class="sec" onclick="expJSON()">📥 JSON</button>
 <button class="sec" onclick="rst()">Сброс</button>
 <button onclick="opP(null)">+ Карточка</button>
-</div></div>
+</div></div></div>
 <div class="wrap">
 <div class="kpis">
 <div class="kpi"><small style="color:var(--muted)">📦 Карточек</small><h2 id="k1" style="margin:4px 0">0</h2></div>
@@ -53,14 +73,16 @@ input,select,textarea{width:100%;padding:7px;margin:4px 0 9px;border:1px solid v
 <div class="kpi"><small style="color:var(--muted)">💬 Отзывов</small><h2 id="k3" style="margin:4px 0">0</h2></div>
 <div class="kpi"><small style="color:var(--muted)">✅ Ответов поддержки</small><h2 id="k4" style="margin:4px 0">0</h2></div>
 </div>
+<div class="cchart" id="catChart"></div>
 <div class="grid">
 <div class="box">
 <h3 style="margin-top:0;font-size:16px">Каталог продуктов <small style="font-weight:normal;color:var(--muted)">(клик по названию — аналитика)</small></h3>
 <div class="tbar">
 <input id="q" placeholder="🔍 Поиск по названию или коду..." oninput="draw()" style="flex:2;margin:0">
 <select id="catF" onchange="draw()" style="flex:1;margin:0"><option value="all">Все категории</option><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select>
+<select id="srt" onchange="draw()" style="flex:1;margin:0"><option value="def">По умолчанию</option><option value="rate">Высокий рейтинг</option><option value="revs">Больше отзывов</option></select>
 </div>
-<div class="cgrid" id="catWrap"></div>
+<div id="catWrap"></div>
 </div>
 <div class="box">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -68,45 +90,77 @@ input,select,textarea{width:100%;padding:7px;margin:4px 0 9px;border:1px solid v
 <button id="bAll" class="sec mini" style="display:none" onclick="cur=null;draw()">Все товары</button>
 </div>
 <div id="bars" class="bars" style="display:none"></div>
-<select id="rF" onchange="draw()" style="margin:0 0 8px;padding:6px;font-size:12.5px"><option value="all">Все оценки</option><option value="pos">Положительные (4–5 ★)</option><option value="crit">Критические (1–3 ★)</option></select>
-<div id="rl" style="max-height:400px;overflow-y:auto"></div>
+<select id="rF" onchange="draw()" style="margin:0 0 8px;padding:6px;font-size:12.5px"><option value="all">Все оценки</option><option value="pos">Положительные (4–5 ★)</option><option value="crit">Критические (1–3 ★)</option><option value="norep">Без ответа</option></select>
+<div id="rl" style="max-height:420px;overflow-y:auto"></div>
 </div></div></div>
-<div class="modal" id="mR"><div class="mcard"><h3 id="mRT" style="margin-top:0">Оставить отзыв</h3><input id="ra" placeholder="Ваше имя"><div class="stars" id="sBox"><span data-v="1" class="on" onclick="pStar(1)">★</span><span data-v="2" class="on" onclick="pStar(2)">★</span><span data-v="3" class="on" onclick="pStar(3)">★</span><span data-v="4" class="on" onclick="pStar(4)">★</span><span data-v="5" class="on" onclick="pStar(5)">★</span></div><textarea id="rx" rows="3" placeholder="Комментарий..."></textarea><button onclick="addR()">Опубликовать</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
+<div class="modal" id="mR"><div class="mcard"><h3 id="mRT" style="margin-top:0">Оставить отзыв</h3><input id="ra" placeholder="Ваше имя"><div class="stars" id="sBox"><span data-v="1" class="on" onclick="pStar(1)">★</span><span data-v="2" class="on" onclick="pStar(2)">★</span><span data-v="3" class="on" onclick="pStar(3)">★</span><span data-v="4" class="on" onclick="pStar(4)">★</span><span data-v="5" class="on" onclick="pStar(5)">★</span></div><div class="tpick"><span class="tbtn" onclick="this.classList.toggle('on')">Удобный интерфейс</span><span class="tbtn" onclick="this.classList.toggle('on')">Быстрая работа</span><span class="tbtn" onclick="this.classList.toggle('on')">Высокое качество</span><span class="tbtn" onclick="this.classList.toggle('on')">Надёжность</span></div><textarea id="rx" rows="3" placeholder="Комментарий..."></textarea><button onclick="addR()">Опубликовать</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
 <div class="modal" id="mA"><div class="mcard"><h3 id="mAT" style="margin-top:0">Новая карточка</h3><input id="pn" placeholder="Название продукта"><select id="pc"><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select><textarea id="pd" rows="2" placeholder="Описание"></textarea><button onclick="saveP()">Сохранить</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
-<div class="modal" id="mRep"><div class="mcard"><h3 style="margin-top:0">Ответ ТатИТнефть</h3><textarea id="repT" rows="3" placeholder="Официальный ответ..."></textarea><button onclick="saveRep()">Отправить</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
-<div id="toast"></div>
-<script>
-const art={"Сервисы АЗС":{bg:"linear-gradient(135deg,#007A3D,#10B981)",ic:"⛽"},"1С и АСУ":{bg:"linear-gradient(135deg,#0284C7,#2563EB)",ic:"⚙️"},"TANECO":{bg:"linear-gradient(135deg,#D97706,#EA580C)",ic:"🛢️"},"Корп. ПО":{bg:"linear-gradient(135deg,#4F46E5,#7C3AED)",ic:"💻"}};
-const iP=[{id:1,code:"TIT-01",cat:"Сервисы АЗС",name:"Мобильное приложение АЗС Татнефть",desc:"Бесконтактная заправка и бонусная карта."},{id:2,code:"TIT-02",cat:"1С и АСУ",name:"Модуль 1С:УАТ Нефтесервис",desc:"Учёт путевых листов, ГСМ и техники."},{id:3,code:"TIT-03",cat:"TANECO",name:"Моторное масло TANECO Premium 5W-40",desc:"Синтетическое моторное масло."},{id:4,code:"TIT-04",cat:"Корп. ПО",name:"Корпоративный портал ИТ-поддержки",desc:"Единое окно обращений сотрудников."}];
-const iR=[{id:101,pid:1,a:"Рустем Галеев",rt:5,t:"Удобно заправляться не выходя из машины.",dt:"02.12.2026",lk:4,rep:"Благодарим за отзыв!"},{id:102,pid:1,a:"Елена Соколова",rt:4,t:"Отличное приложение, бонусы приходят сразу.",dt:"05.12.2026",lk:2,rep:""},{id:103,pid:2,a:"Марат Хабибуллин",rt:5,t:"Обработка путевых листов ускорилась в 3 раза.",dt:"28.11.2026",lk:7,rep:""},{id:104,pid:3,a:"Дмитрий Волков",rt:5,t:"Отличный запуск двигателя в морозы.",dt:"01.12.2026",lk:5,rep:""},{id:105,pid:4,a:"Алина Миннуллина",rt:5,t:"Понятный интерфейс, заявки решаются быстро.",dt:"07.12.2026",lk:3,rep:"Спасибо за оценку!"}];
-let p=JSON.parse(localStorage.getItem('tit_p'))||JSON.parse(JSON.stringify(iP)),r=JSON.parse(localStorage.getItem('tit_r'))||JSON.parse(JSON.stringify(iR)),cur=null,repId=null,edId=null,rVal=5;
+
+Ответ ТатИТнефтьОтправить Отмена
+QR-код порталаНаведите камеру телефона, чтобы открыть сайтЗакрыть
+
+
+const media={
+"Сервисы АЗС":{ic:"⛽",img:"unsplash.com"},
+"1С и АСУ":{ic:"⚙️",img:"unsplash.com"},
+"TANECO":{ic:"🛢️",img:"unsplash.com"},
+"Корп. ПО":{ic:"💻",img:"unsplash.com"}
+};
+const iP=[
+{id:1,code:"TIT-01",cat:"Сервисы АЗС",name:"Мобильное приложение АЗС Татнефть",desc:"Бесконтактная заправка и бонусная карта."},
+{id:2,code:"TIT-02",cat:"1С и АСУ",name:"Модуль 1С:УАТ Нефтесервис",desc:"Учёт путевых листов, ГСМ и мониторинг техники."},
+{id:3,code:"TIT-03",cat:"TANECO",name:"Моторное масло TANECO Premium 5W-40",desc:"Синтетическое моторное масло для двигателей."},
+{id:4,code:"TIT-04",cat:"Корп. ПО",name:"Корпоративный портал ИТ-поддержки",desc:"Единое окно обращений сотрудников Татнефть."}
+];
+const iR=[
+{id:101,pid:1,a:"Рустем Галеев",rt:5,t:"Удобно заправляться не выходя из машины.",tags:["Удобный интерфейс","Быстрая работа"],dt:"10.12.2026",lk:5,pin:true,rep:"Благодарим за отзыв!"},
+{id:102,pid:1,a:"Елена Соколова",rt:4,t:"Отличное приложение, бонусы приходят сразу.",tags:["Быстрая работа"],dt:"09.12.2026",lk:2,pin:false,rep:""},
+{id:103,pid:2,a:"Марат Хабибуллин",rt:5,t:"Обработка путевых листов ускорилась в 3 раза.",tags:["Надёжность"],dt:"08.12.2026",lk:7,pin:false,rep:""},
+{id:104,pid:3,a:"Дмитрий Волков",rt:5,t:"Отличный запуск двигателя в сильные морозы.",tags:["Высокое качество"],dt:"07.12.2026",lk:4,pin:false,rep:""},
+{id:105,pid:4,a:"Алина Миннуллина",rt:5,t:"Понятный интерфейс, заявки решаются быстро.",tags:["Удобный интерфейс"],dt:"11.12.2026",lk:3,pin:false,rep:"Спасибо за оценку!"}
+];
+let p=JSON.parse(localStorage.getItem('tit_h_p'))||JSON.parse(JSON.stringify(iP)),r=JSON.parse(localStorage.getItem('tit_h_r'))||JSON.parse(JSON.stringify(iR)),cur=null,repId=null,edId=null,rVal=5,gridView=true;
 function msg(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 function togTheme(){const d=document.body.classList.toggle('dark');document.getElementById('thBtn').textContent=d?'☀️ Светлая':'🌙 Тёмная';}
+function togView(){gridView=!gridView;document.getElementById('vBtn').textContent=gridView?'📋 Таблица':'🗂️ Карточки';draw();}
 function pStar(v){rVal=v;document.querySelectorAll('#sBox span').forEach(s=>s.classList.toggle('on',+s.dataset.v<=v));}
-function save(){localStorage.setItem('tit_p',JSON.stringify(p));localStorage.setItem('tit_r',JSON.stringify(r));}
+function shQR(){document.getElementById('qrImg').src='qrserver.com';}
+function save(){localStorage.setItem('tit_h_p',JSON.stringify(p));localStorage.setItem('tit_h_r',JSON.stringify(r));}
 function st(id){const l=r.filter(x=>x.pid===id);return l.length?{a:Number((l.reduce((s,x)=>s+x.rt,0)/l.length).toFixed(1)),c:l.length}:{a:0,c:0};}
+function expJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({products:p,reviews:r},null,2)],{type:'application/json'}));a.download='tatitneft.json';a.click();msg('JSON скачан');}
 function expCSV(){let c="\uFEFFКод;Наименование;Категория;Рейтинг;Отзывы\n";p.forEach(i=>{const x=st(i.id);c+=${i.code};"${i.name}";"${i.cat}";${x.a};${x.c}\n;});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv;charset=utf-8;'}));a.download='tatitneft.csv';a.click();msg('Excel скачан');}
-function simRev(){const pr=p[Math.floor(Math.random()*p.length)];r.push({id:Date.now(),pid:pr.id,a:"Айрат Сафин",rt:5,t:"Стабильная работа после обновления.",dt:new Date().toLocaleDateString('ru-RU'),lk:0,rep:""});save();draw();msg('Добавлен отзыв: '+pr.name);}
+function simRev(){const pr=p[Math.floor(Math.random()*p.length)];r.push({id:Date.now(),pid:pr.id,a:"Айрат Сафин",rt:5,t:"Стабильная работа после обновления.",tags:["Быстрая работа"],dt:new Date().toLocaleDateString('ru-RU'),lk:0,pin:false,rep:""});save();draw();msg('Добавлен отзыв: '+pr.name);}
 function draw(){
 document.getElementById('k1').textContent=p.length;document.getElementById('k3').textContent=r.length;document.getElementById('k4').textContent=r.filter(x=>x.rep).length;
 const avg=r.length?(r.reduce((a,b)=>a+b.rt,0)/r.length).toFixed(1):'0.0';document.getElementById('k2').textContent=avg+' ★';
-const q=document.getElementById('q').value.toLowerCase(),cf=document.getElementById('catF').value;
-const items=p.filter(i=>(i.name.toLowerCase().includes(q)||(i.code||'').toLowerCase().includes(q))&&(cf==='all'||i.cat===cf));
-document.getElementById('catWrap').innerHTML=items.map(i=>{const x=st(i.id),a=art[i.cat]||art["Корп. ПО"];return <div class="pcard ${cur===i.id?'active':''}"><div class="pcover" style="background:${a.bg}"><div><small>${i.code}</small><div style="font-weight:bold;font-size:13px">${i.cat}</div></div><div style="font-size:34px">${a.ic}</div></div><div class="pbody"><div><b class="plink" onclick="cur=${i.id};draw()">${i.name}</b><p style="font-size:12px;color:var(--muted);margin:4px 0 8px">${i.desc}</p></div><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="badge">${x.c?x.a+' ★':'—'}</span><small>Отзывов: <b>${x.c}</b></small></div><div style="display:flex;gap:4px"><button class="sec mini" style="flex:1" onclick="opR(${i.id})">+ Отзыв</button><button class="sec mini" onclick="opP(${i.id})">✏️</button><button class="del" onclick="delP(${i.id})">✕</button></div></div></div></div>;}).join('');
+document.getElementById('kpiGoal').textContent=Number(avg)>=4.5?● KPI выполнен: ${avg} ★ (цель 4.5 ★):● Текущий KPI: ${avg} ★;
+document.getElementById('catChart').innerHTML=Object.keys(media).map(c=>{const m=media[c],cp=p.filter(x=>x.cat===c).map(x=>x.id),cr=r.filter(x=>cp.includes(x.pid)),ca=cr.length?(cr.reduce((a,b)=>a+b.rt,0)/cr.length).toFixed(1):'0.0',pct=Math.round((Number(ca)/5)*100);return <div class="ctile" style="background-image:url('${m.img}')" onclick="document.getElementById('catF').value='${c}';draw()"><div style="display:flex;justify-content:space-between"><b>${m.ic} ${c}</b><span>${ca} ★</span></div><div><small>${cr.length} отзывов</small><div class="bbg" style="margin-top:4px"><div class="bfill" style="width:${pct}%;background:#10B981"></div></div></div></div>;}).join('');
+const q=document.getElementById('q').value.toLowerCase(),cf=document.getElementById('catF').value,sb=document.getElementById('srt').value;
+let items=p.filter(i=>(i.name.toLowerCase().includes(q)||(i.code||'').toLowerCase().includes(q))&&(cf==='all'||i.cat===cf)).map(i=>({...i,st:st(i.id)}));
+const maxR=Math.max(...items.map(i=>i.st.a),0);
+if(sb==='rate')items.sort((a,b)=>b.st.a-a.st.a);if(sb==='revs')items.sort((a,b)=>b.st.c-a.st.c);
+const cw=document.getElementById('catWrap');
+if(gridView){
+cw.innerHTML=''+items.map(i=>{const x=i.st,m=media[i.cat]||media["Корп. ПО"],top=(x.c>0&&x.a===maxR&&maxR>=4.5)?'🏆 Топ':'';return <div class="pcard ${cur===i.id?'active':''}"><div class="pcover" style="background-image:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.78)),url('${m.img}')"><span class="pcode">${i.code} • ${m.ic} ${i.cat}</span>${top}</div><div class="pbody"><div><b class="plink" onclick="cur=${i.id};draw()">${i.name}</b><p style="font-size:12px;color:var(--muted);margin:4px 0 8px">${i.desc}</p></div><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="badge">${x.c?x.a+' ★':'—'}</span><small>Отзывов: <b>${x.c}</b></small></div><div style="display:flex;gap:4px"><button class="sec mini" style="flex:1" onclick="opR(${i.id})">+ Отзыв</button><button class="sec mini" onclick="opP(${i.id})">✏️</button><button class="del" onclick="delP(${i.id})">✕</button></div></div></div></div>;}).join('')+'';
+}else{
+cw.innerHTML=<table><thead><tr><th>Продукт</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th>Действия</th></tr></thead><tbody>+items.map(i=>{const x=i.st;return <tr><td><b class="plink" onclick="cur=${i.id};draw()">${i.name}</b></td><td>${i.cat}</td><td><span class="badge">${x.c?x.a+' ★':'—'}</span></td><td><b>${x.c}</b></td><td><button class="sec mini" onclick="opR(${i.id})">+ Отзыв</button> <button class="sec mini" onclick="opP(${i.id})">✏️</button> <button class="del" onclick="delP(${i.id})">✕</button></td></tr>;}).join('')+'';
+}
 const ap=p.find(x=>x.id===cur);document.getElementById('rt').textContent=ap?ap.name:'Все отзывы';document.getElementById('bAll').style.display=ap?'inline-block':'none';
 const bb=document.getElementById('bars');if(ap){const pr=r.filter(x=>x.pid===cur);let bh='Распределение оценок:';for(let s=5;s>=1;s--){const c=pr.filter(x=>x.rt===s).length,pct=pr.length?Math.round((c/pr.length)*100):0;bh+=<div class="bline"><span style="width:22px">${s}★</span><div class="bbg"><div class="bfill" style="width:${pct}%"></div></div><span style="width:18px">${c}</span></div>;}bb.innerHTML=bh;bb.style.display='block';}else{bb.style.display='none';}
-let l=cur?r.filter(x=>x.pid===cur):r;const rf=document.getElementById('rF').value;if(rf==='pos')l=l.filter(x=>x.rt>=4);if(rf==='crit')l=l.filter(x=>x.rt<=3);
-document.getElementById('rl').innerHTML=l.slice().reverse().map(v=>{const pr=p.find(x=>x.id===v.pid),rp=v.rep?<div class="rep"><b>Ответ ТатИТнефть:</b> ${v.rep}</div>:'';return <div class="rev"><div style="display:flex;justify-content:space-between"><b>${v.a}</b><div><b style="color:#F59E0B">${v.rt} ★</b> <button class="del" onclick="delR(${v.id})">✕</button></div></div><small style="color:var(--pri)">${pr?pr.name:''}</small><p style="margin:5px 0;font-size:13px">${v.t}</p>${rp}<div style="display:flex;justify-content:space-between;margin-top:6px"><small style="color:var(--muted)">${v.dt}</small><div><button class="sec mini" onclick="lkR(${v.id})">👍 ${v.lk||0}</button> <button class="sec mini" onclick="opRep(${v.id})">Ответить</button></div></div></div>;}).join('');
+let l=cur?r.filter(x=>x.pid===cur):r;const rf=document.getElementById('rF').value;if(rf==='pos')l=l.filter(x=>x.rt>=4);if(rf==='crit')l=l.filter(x=>x.rt<=3);if(rf==='norep')l=l.filter(x=>!x.rep);
+l=l.slice().reverse().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));
+document.getElementById('rl').innerHTML=l.map(v=>{const pr=p.find(x=>x.id===v.pid),rp=v.rep?<div class="rep"><b>Ответ ТатИТнефть:</b> ${v.rep}</div>:'',tgs=(v.tags||[]).map(tg=><span class="tpill">${tg}</span>).join('');return <div class="rev ${v.pin?'pinned':''}"><div style="display:flex;justify-content:space-between"><b>${v.pin?'📌 ':''}${v.a}</b><div><b style="color:#F59E0B">${v.rt} ★</b> <button class="sec mini" onclick="pinR(${v.id})">📌</button> <button class="del" onclick="delR(${v.id})">✕</button></div></div><small style="color:var(--pri)">${pr?pr.name:''}</small><p style="margin:5px 0;font-size:13px">${v.t}</p><div>${tgs}</div>${rp}<div style="display:flex;justify-content:space-between;margin-top:6px"><small style="color:var(--muted)">${v.dt}</small><div><button class="sec mini" onclick="lkR(${v.id})">👍 ${v.lk||0}</button> <button class="sec mini" onclick="opRep(${v.id})">Ответить</button></div></div></div>;}).join('');
 }
-function opR(id){cur=id;pStar(5);document.getElementById('mRT').textContent='Отзыв: '+p.find(x=>x.id===id).name;document.getElementById('mR').style.display='flex';draw();}
+function opR(id){cur=id;pStar(5);document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));document.getElementById('mRT').textContent='Отзыв: '+p.find(x=>x.id===id).name;document.getElementById('mR').style.display='flex';draw();}
 function opRep(id){repId=id;document.getElementById('repT').value=r.find(x=>x.id===id).rep||'';document.getElementById('mRep').style.display='flex';}
 function opP(id){edId=id;if(id){const pr=p.find(x=>x.id===id);document.getElementById('mAT').textContent='Редактировать';document.getElementById('pn').value=pr.name;document.getElementById('pc').value=pr.cat;document.getElementById('pd').value=pr.desc;}else{document.getElementById('mAT').textContent='Новая карточка';document.getElementById('pn').value='';document.getElementById('pd').value='';}document.getElementById('mA').style.display='flex';}
-function cls(){['mR','mA','mRep'].forEach(i=>document.getElementById(i).style.display='none');}
-function addR(){const t=document.getElementById('rx').value.trim();if(!t)return alert('Введите отзыв');r.push({id:Date.now(),pid:cur,a:document.getElementById('ra').value.trim()||'Сотрудник',rt:rVal,t:t,dt:new Date().toLocaleDateString('ru-RU'),lk:0,rep:''});save();document.getElementById('rx').value='';cls();draw();msg('Отзыв добавлен');}
+function cls(){['mR','mA','mRep','mQR'].forEach(i=>document.getElementById(i).style.display='none');}
+function addR(){const t=document.getElementById('rx').value.trim();if(!t)return alert('Введите отзыв');const tags=[...document.querySelectorAll('.tbtn.on')].map(b=>b.textContent);r.push({id:Date.now(),pid:cur,a:document.getElementById('ra').value.trim()||'Сотрудник',rt:rVal,t:t,tags:tags,dt:new Date().toLocaleDateString('ru-RU'),lk:0,pin:false,rep:''});save();document.getElementById('rx').value='';cls();draw();msg('Отзыв добавлен');}
 function saveRep(){r.find(x=>x.id===repId).rep=document.getElementById('repT').value.trim();save();cls();draw();msg('Ответ сохранён');}
 function lkR(id){r.find(x=>x.id===id).lk++;save();draw();}
+function pinR(id){const v=r.find(x=>x.id===id);v.pin=!v.pin;save();draw();}
 function delR(id){r=r.filter(x=>x.id!==id);save();draw();}
 function delP(id){if(!confirm('Удалить?'))return;p=p.filter(x=>x.id!==id);r=r.filter(x=>x.pid!==id);if(cur===id)cur=null;save();draw();}
 function saveP(){const n=document.getElementById('pn').value.trim();if(!n)return alert('Введите название');if(edId){const pr=p.find(x=>x.id===edId);pr.name=n;pr.cat=document.getElementById('pc').value;pr.desc=document.getElementById('pd').value.trim()||'Описание';}else{p.push({id:Date.now(),code:'TIT-0'+(p.length+1),cat:document.getElementById('pc').value,name:n,desc:document.getElementById('pd').value.trim()||'Описание'});}save();cls();draw();msg('Сохранено');}
-function rst(){localStorage.removeItem('tit_p');localStorage.removeItem('tit_r');p=JSON.parse(JSON.stringify(iP));r=JSON.parse(JSON.stringify(iR));cur=null;draw();msg('Сброшено');}
+function rst(){localStorage.removeItem('tit_h_p');localStorage.removeItem('tit_h_r');p=JSON.parse(JSON.stringify(iP));r=JSON.parse(JSON.stringify(iR));cur=null;document.getElementById('catF').value='all';draw();msg('Сброшено');}
 draw();
