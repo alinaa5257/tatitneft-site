@@ -9,10 +9,10 @@
 body.light{--bg:#F1F5F9;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--border:rgba(0,0,0,.12);--pri:#007A3D;--accent:#007A3D}
 *{box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;transition:.25s}
-.hero{background:linear-gradient(90deg,rgba(0,55,28,.92),rgba(0,122,61,.85)),url('https://unsplash.com') center/cover;color:#fff;padding:18px 24px 36px}
+.hero{background:linear-gradient(120deg,#022c22 0%,#065f46 50%,#047857 100%);color:#fff;padding:18px 24px 36px}
 .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;max-width:1220px;margin:0 auto}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;font-weight:600;transition:.15s}
 .pill.on,.pill:hover{background:#10B981;color:#fff;border-color:#10B981}
 .wrap .pill{background:var(--card);color:var(--text);border-color:var(--border)}
 .wrap .pill.on,.wrap .pill:hover{background:var(--pri);color:#fff}
@@ -23,13 +23,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 .bar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
 .bar input,.bar select{background:rgba(128,128,128,.12);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;outline:none}
 .btn-main{background:var(--accent);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:bold;font-size:12.5px;cursor:pointer;margin-left:auto}
+.btn-main:hover{opacity:.9}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:20px}
-.ccard{position:relative;border-radius:14px;overflow:hidden;border:2px solid transparent;min-height:120px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center;cursor:pointer}
-.ccard.active{border-color:var(--pri)}
-.ccard::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,23,.4),rgba(11,15,23,.92))}
-.ccard *{position:relative;z-index:1;color:#fff}
-.pbar{height:5px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-top:6px}
-.pfill{height:100%;background:#10B981}
+.ccard{position:relative;border-radius:14px;overflow:hidden;border:2px solid transparent;min-height:115px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}
+.ccard:hover{transform:translateY(-2px)}.pbar{height:5px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;background:#10B981;transition:.3s}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px}
 .kpi small{color:var(--muted);font-size:11px;text-transform:uppercase}
@@ -38,33 +36,85 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 @media(max-width:880px){.grid{grid-template-columns:1fr}}
 .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.pcard{background:rgba(128,128,128,.07);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.pcard.active{border:2px solid var(--pri)}
-.pcover{height:94px;background-size:cover;background-position:center;padding:10px;display:flex;align-items:flex-end;color:#fff}
+.pcard{background:rgba(128,128,128,.07);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.15s}
+.pcard:hover{border-color:var(--pri)}
+.pcard.active{border:2px solid var(--pri);background:rgba(16,185,129,.06)}
+.pcover{height:84px;padding:10px;display:flex;align-items:flex-end;color:#fff}
 .pbody{padding:12px}
 .badge{background:rgba(16,185,129,.18);color:var(--pri);padding:3px 8px;border-radius:10px;font-weight:bold;font-size:12.5px}
 .rev{border-bottom:1px solid var(--border);padding:12px 0}
-.rev:last-child{border:none}.rep{margin-top:6px;padding:6px 10px;border-left:3px solid var(--pri);background:rgba(16,185,129,.12);border-radius:6px;font-size:12.5px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;padding:15px;z-index:100}
-.mcard{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:20px;width:100%;max-width:400px}
-.mcard input,.mcard select,.mcard textarea{width:100%;padding:9px;margin:6px 0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.rev:last-child{border:none}
+.rep{margin-top:6px;padding:6px 10px;border-left:3px solid var(--pri);background:rgba(16,185,129,.12);border-radius:6px;font-size:12.5px}
+.dist-box{background:rgba(128,128,128,.07);border-radius:10px;padding:10px;margin-bottom:10px;font-size:11.5px}
+.dist-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.dist-bar{flex:1;height:6px;background:rgba(128,128,128,.2);border-radius:4px;overflow:hidden}
+.dist-fill{height:100%;background:#F59E0B;transition:.3s}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center;padding:15px;z-index:100;backdrop-filter:blur(4px)}
+.mcard{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:22px;width:100%;max-width:420px;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.mcard input,.mcard select,.mcard textarea{width:100%;padding:10px;margin:6px 0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
 .stars{display:flex;gap:6px;font-size:26px;cursor:pointer;margin:4px 0 10px}
 .stars span{color:var(--muted)}.stars span.on{color:#F59E0B}
-#toast{position:fixed;bottom:18px;right:18px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:8px;font-weight:bold;font-size:13px;display:none;z-index:200}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:8px;font-weight:bold;font-size:13px;display:none;z-index:300;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* Экран входа */
+#authScreen{position:fixed;inset:0;background:linear-gradient(135deg,#022c22 0%,#0B0F17 100%);display:flex;justify-content:center;align-items:center;padding:16px;z-index:250}
+.auth-card{background:rgba(26,34,48,.96);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:28px;width:100%;max-width:380px;color:#F8FAFC;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.auth-card input{width:100%;padding:11px 12px;margin:6px 0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(11,15,23,.8);color:#fff;font-size:14px;outline:none}
+.auth-card input:focus{border-color:#10B981}
+.hint-box{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:10px;font-size:12px;margin-top:14px;line-height:1.5}
+.hint-btn{background:rgba(255,255,255,.12);border:none;color:#fff;padding:3px 8px;border-radius:6px;cursor:pointer;font-size:11px;margin-left:4px}
+.hint-btn:hover{background:#10B981}
+#topBtn{position:fixed;bottom:18px;left:18px;background:var(--card);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:20px;cursor:pointer;display:none;z-index:90;font-size:12px;font-weight:bold}
+@media print{.topbar,.bar,#topBtn,#toast,.modal,button{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .box,.kpi,.pcard{border:1px solid #ccc!important;background:#fff!important;color:#000!important}
+}
 </style>
 </head>
 <body>
+
+<!-- Экран авторизации -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:34px;margin-bottom:6px">🛢️</div>
+      <h2 style="margin:0;font-size:22px">ООО ТатИТнефть</h2>
+      <p style="margin:4px 0 0;font-size:12px;color:#94A3B8">Вход в корпоративный портал отзывов</p>
+    </div>
+    <form onsubmit="doLogin(event)">
+      <label style="font-size:12px;color:#94A3B8">Логин</label>
+      <input id="loginIn" placeholder="Введите логин" required autocomplete="username">
+      <label style="font-size:12px;color:#94A3B8">Пароль</label>
+      <input id="passIn" type="password" placeholder="Введите пароль" required autocomplete="current-password">
+      <div id="authErr" style="color:#EF4444;font-size:12.5px;margin-bottom:10px;display:none">Неверный логин или пароль</div>
+      <button type="submit" class="btn-main" style="width:100%;padding:11px;font-size:14px;background:#10B981">ВОЙТИ В СИСТЕМУ</button>
+    </form>
+    <div class="hint-box">
+      <b>Тестовый доступ:</b><br>
+      • Админ: <code>admin</code> / <code>tatitneft</code> <button type="button" class="hint-btn" onclick="fillAuth('admin','tatitneft')">Заполнить</button><br>
+      • Сотрудник: <code>user</code> / <code>1234</code> <button type="button" class="hint-btn" onclick="fillAuth('user','1234')">Заполнить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Основной интерфейс -->
+<div id="appRoot" style="display:none">
 <div class="hero">
   <div class="topbar">
     <div class="pills" id="themeBar">
-      <button class="pill on" onclick="setTheme('',this)">🌑 Ночь</button>
-      <button class="pill" onclick="setTheme('light',this)">☀️ Светлая</button>
+      <button class="pill on" id="thDark" onclick="setTheme('',this)">🌑 Ночь</button>
+      <button class="pill" id="thLight" onclick="setTheme('light',this)">☀️ Светлая</button>
+      <span id="userBadge" style="font-size:12px;background:rgba(0,0,0,.3);padding:5px 11px;border-radius:20px;margin-left:4px"></span>
     </div>
     <div class="pills">
-      <button class="pill" onclick="simRev()">🎲 Авто-тест</button>
+      <button class="pill adm-only" onclick="simRev()">🎲 Авто-тест</button>
       <button class="pill" onclick="expCSV()">📊 Excel</button>
-      <button class="pill" onclick="openModal('mP')">+ Карточка</button>
-      <button class="pill" onclick="rst()">Сброс</button>
+      <button class="pill" onclick="window.print()">🖨️ Печать</button>
+      <button class="pill adm-only" onclick="expJSON()">💾 Бэкап</button>
+      <button class="pill adm-only" onclick="document.getElementById('impFile').click()">📂 Загрузить</button>
+      <input type="file" id="impFile" accept=".json" style="display:none" onchange="impJSON(event)">
+      <button class="pill adm-only" onclick="openProdModal()">+ Карточка</button>
+      <button class="pill adm-only" onclick="rst()">Сброс</button>
+      <button class="pill" style="background:rgba(239,68,68,.25);border-color:rgba(239,68,68,.5)" onclick="logout()">Выйти</button>
     </div>
   </div>
   <div class="brand">
@@ -75,282 +125,398 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 
 <div class="wrap">
   <div class="bar">
-    <input id="q" placeholder="🔍 Поиск по названию или коду..." oninput="draw()" style="flex:2;min-width:160px">
-    <select id="srt" onchange="draw()" style="flex:1;min-width:140px">
-      <option value="def">По умолчанию</option>
-      <option value="rate">Высокий рейтинг</option>
-      <option value="revs">Больше отзывов</option>
-    </select>
-    <div class="pills" id="catPills"></div>
-    <button class="btn-main" onclick="openRev(cur||p[0].id)">+ ДОБАВИТЬ ОТЗЫВ</button>
-  </div>
+    <input id="q" placeholder="🔍 Поиск по названию, коду или описанию..." oninput="savePrefs();draw()" style="flex:2;min-width:160px">
+    <select id="srt" onchange="savePrefs();draw()" style="flex:1;min-width:140px">
+Используйте код с осторожностью.
+По умолчанию
+Высокий рейтинг
+Больше отзывов
+По алфавиту (А–Я)
 
-  <div class="cat-grid" id="catGrid"></div>
 
-  <div class="kpis">
-    <div class="kpi"><small>Всего карточек</small><h3 id="k1">0</h3><small>Сохранено в каталоге</small></div>
-    <div class="kpi"><small>Средний рейтинг</small><h3 id="k2">0.0 ★</h3><small>Интегрированный балл</small></div>
-    <div class="kpi"><small>Лидер рейтинга</small><h3 id="k3" style="font-size:17px">—</h3><small id="k3s">Нет оценок</small></div>
-    <div class="kpi"><small>Всего отзывов</small><h3 id="k4">0</h3><small>Синхронизировано</small></div>
-  </div>
++ ДОБАВИТЬ ОТЗЫВ
+Всего карточек0Сохранено в каталоге
+Средний рейтинг0.0 ★Интегрированный балл
+Лидер рейтинга—Нет оценок
+Всего отзывов0Синхронизировано
+Каталог продуктов и сервисов
 
-  <div class="grid">
-    <div class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="margin:0;font-size:16px">Каталог продуктов и сервисов</h3>
-        <small id="cntLbl" style="color:var(--muted)"></small>
-      </div>
-      <div class="pgrid" id="prodList"></div>
-    </div>
 
-    <div class="box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 id="rt" style="margin:0;font-size:16px">Все отзывы</h3>
-        <button class="pill" id="bAll" style="display:none;padding:4px 10px" onclick="cur=null;draw()">Все товары</button>
-      </div>
-      <select id="rF" onchange="draw()" style="width:100%;padding:7px;margin-bottom:10px;border-radius:8px;border:1px solid var(--border);background:rgba(128,128,128,.12);color:var(--text)">
-        <option value="all">Все оценки</option>
-        <option value="pos">Положительные (4–5 ★)</option>
-        <option value="crit">Критические (1–3 ★)</option>
-      </select>
-      <div id="revList" style="max-height:460px;overflow-y:auto"></div>
-    </div>
-  </div>
-</div>
 
-<div class="modal" id="mR"><div class="mcard">
-  <h3 id="mRT" style="margin-top:0">Оставить отзыв</h3><input id="ra" placeholder="Ваше имя (например, Рустем Галеев)">
-  <div class="stars" id="sBox"><span data-v="1" class="on" onclick="pStar(1)">★</span><span data-v="2" class="on" onclick="pStar(2)">★</span><span data-v="3" class="on" onclick="pStar(3)">★</span><span data-v="4" class="on" onclick="pStar(4)">★</span><span data-v="5" class="on" onclick="pStar(5)">★</span></div>
-  <textarea id="rx" rows="3" placeholder="Напишите ваш отзыв..."></textarea>
-  <button class="btn-main" style="width:100%" onclick="addR()">ОПУБЛИКОВАТЬ</button>
-  <button class="pill" style="width:100%;margin-top:8px" onclick="cls()">Отмена</button>
-</div></div>
+Все отзывы
+Все товары
 
-<div class="modal" id="mP"><div class="mcard">
-  <h3 style="margin-top:0">Новая карточка товара</h3>
-  <input id="pn" placeholder="Название продукта или сервиса">
-  <select id="pc"><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select>
-  <textarea id="pd" rows="2" placeholder="Краткое описание"></textarea>
-  <button class="btn-main" style="width:100%" onclick="addP()">СОЗДАТЬ КАРТОЧКУ</button>
-  <button class="pill" style="width:100%;margin-top:8px" onclick="cls()">Отмена</button>
-</div></div>
 
-<div class="modal" id="mRep"><div class="mcard">
-  <h3 style="margin-top:0">Ответ представителя ТатИТнефть</h3>
-  <textarea id="repT" rows="3" placeholder="Введите официальный ответ..."></textarea>
-  <button class="btn-main" style="width:100%" onclick="saveRep()">ОТПРАВИТЬ ОТВЕТ</button>
-  <button class="pill" style="width:100%;margin-top:8px" onclick="cls()">Отмена</button>
-</div></div>
 
-<div id="toast"></div>
-<script> const catMeta = {
-  "Сервисы АЗС": {ic: "⛽  ", img: "https://unsplash.com"},
-  "1С и АСУ": {ic: "⚙️  ", img: "https://unsplash.com"},
-  "TANECO": {ic: "🛢️  ", img: "https://unsplash.com"},
-  "Корп. ПО": {ic: "💻  ", img: "https://unsplash.com"}
+
+
+Все оценки
+4–5 ★
+1–3 ★
+Без ответа
+
+
+
+
+
+
+Оставить отзыв
+
+
+★★★★★
+
+СОХРАНИТЬ ОТЗЫВ
+Отмена
+Новая карточка товара
+
+Сервисы АЗС1С и АСУTANECOКорп. ПО
+
+СОХРАНИТЬ КАРТОЧКУ
+Отмена
+Ответ представителя ТатИТнефть
+
+ОТПРАВИТЬ ОТВЕТ
+Отмена
+↑ Наверх
+const USERS = {
+"admin": {pass: "tatitneft", role: "admin", title: "Администратор"},"user":  {pass: "1234",      role: "user",  title: "Сотрудник Татнефть"}
 };
-
+const catMeta = {
+"Сервисы АЗС": {ic: "⛽", bg: "linear-gradient(135deg,#065f46,#10b981)"},
+"1С и АСУ":    {ic: "⚙️", bg: "linear-gradient(135deg,#1e3a8a,#3b82f6)"},
+"TANECO":      {ic: "🛢️", bg: "linear-gradient(135deg,#78350f,#d97706)"},
+"Корп. ПО":    {ic: "💻", bg: "linear-gradient(135deg,#312e81,#6366f1)"}
+};
 const iP = [
-  {id: 1, code: "TIT-01", cat: "Сервисы АЗС", name: "Мобильное приложение АЗС Татнефть", desc: "Бесконтактная оплата топлива и бонусная программа"},
-  {id: 2, code: "TIT-02", cat: "1С и АСУ", name: "Модуль 1С:УАТ Нефтесервис", desc: "Учёт путевых листов, ГСМ и мониторинг спецтехники"},
-  {id: 3, code: "TIT-03", cat: "TANECO", name: "Моторное масло TANECO Premium 5W-40", desc: "Синтетическое моторное масло для двигателей"},
-  {id: 4, code: "TIT-04", cat: "Корп. ПО", name: "Корпоративный портал ИТ-поддержки", desc: "Единое окно заявок сотрудников ООО ТатИТнефть"}
-];const iR = [
-  {id: 101, pid: 1, a: "Рустем Галеев", rt: 5, t: "Удобно заправляться не выходя из машины, бонусы начисляются мгновенно.", dt: "11.12.2026", lk: 4, rep: "Благодарим за отзыв!"},
-  {id: 102, pid: 1, a: "Елена Соколова", rt: 4, t: "Отличное приложение, работает стабильно на всех АЗС.", dt: "10.12.2026", lk: 2, rep: ""},
-  {id: 103, pid: 2, a: "Марат Хабибуллин", rt: 5, t: "Обработка путевых листов ускорилась в 3 раза.", dt: "09.12.2026", lk: 7, rep: ""},
-  {id: 104, pid: 3, a: "Дмитрий Волков", rt: 5, t: "Отличный запуск двигателя в сильные морозы.", dt: "08.12.2026", lk: 5, rep: ""},
-  {id: 105, pid: 4, a: "Алина Миннуллина", rt: 5, t: "Понятный интерфейс, ИТ-заявки решаются очень быстро.", dt: "07.12.2026", lk: 3, rep: "Спасибо за оценку!"}
+{id: 1, code: "TIT-01", cat: "Сервисы АЗС", name: "Мобильное приложение АЗС Татнефть", desc: "Бесконтактная оплата топлива и бонусная программа"},
+{id: 2, code: "TIT-02", cat: "1С и АСУ", name: "Модуль 1С:УАТ Нефтесервис", desc: "Учёт путевых листов, ГСМ и мониторинг спецтехники"},
+{id: 3, code: "TIT-03", cat: "TANECO", name: "Моторное масло TANECO Premium 5W-40", desc: "Синтетическое моторное масло для двигателей"},
+{id: 4, code: "TIT-04", cat: "Корп. ПО", name: "Корпоративный портал ИТ-поддержки", desc: "Единое окно заявок сотрудников ООО ТатИТнефть"}
 ];
-
+const iR = [
+{id: 101, pid: 1, a: "Рустем Галеев", rt: 5, t: "Удобно заправляться не выходя из машины, бонусы начисляются мгновенно.", dt: "11.12.2026", lk: 4, rep: "Благодарим за отзыв!"},
+{id: 102, pid: 1, a: "Елена Соколова", rt: 4, t: "Отличное приложение, работает стабильно на всех АЗС.", dt: "10.12.2026", lk: 2, rep: ""},
+{id: 103, pid: 2, a: "Марат Хабибуллин", rt: 5, t: "Обработка путевых листов ускорилась в 3 раза.", dt: "09.12.2026", lk: 7, rep: ""},
+{id: 104, pid: 3, a: "Дмитрий Волков", rt: 5, t: "Отличный запуск двигателя в сильные морозы.", dt: "08.12.2026", lk: 5, rep: ""},
+{id: 105, pid: 4, a: "Алина Миннуллина", rt: 5, t: "Понятный интерфейс, ИТ-заявки решаются очень быстро.", dt: "07.12.2026", lk: 3, rep: "Спасибо за оценку!"}
+];
 let p = JSON.parse(localStorage.getItem("tit_idx_p")) || JSON.parse(JSON.stringify(iP));
 let r = JSON.parse(localStorage.getItem("tit_idx_r")) || JSON.parse(JSON.stringify(iR));
-let cur = null, catF = "Все", rVal = 5, repId = null;
+let prefs = JSON.parse(localStorage.getItem("tit_idx_prefs")) || {theme: "", catF: "Все", srt: "def", rF: "all", q: ""};
+let session = JSON.parse(localStorage.getItem("tit_idx_user")) || null;
+let cur = null, catF = prefs.catF || "Все", rVal = 5, repId = null, editProdId = null, editRevId = null;
+function fillAuth(l, pw) {
+document.getElementById("loginIn").value = l;
+document.getElementById("passIn").value = pw;
+}
+function doLogin(e) {
+e.preventDefault();
+const l = document.getElementById("loginIn").value.trim().toLowerCase();
+const pw = document.getElementById("passIn").value;
+if (USERS[l] && USERS[l].pass === pw) {
+session = {login: l, role: USERS[l].role, title: USERS[l].title};
+localStorage.setItem("tit_idx_user", JSON.stringify(session));
+document.getElementById("authErr").style.display = "none";
+applySession();
+msg("Добро пожаловать, " + session.title + "!");
+} else {
+document.getElementById("authErr").style.display = "block";
+}
+}
+function logout() {
+session = null;
+localStorage.removeItem("tit_idx_user");
+document.getElementById("appRoot").style.display = "none";
+document.getElementById("authScreen").style.display = "flex";
+}
+function applySession() {
+if (!session) {
+document.getElementById("authScreen").style.display = "flex";
+document.getElementById("appRoot").style.display = "none";
+return;
+}
+document.getElementById("authScreen").style.display = "none";
+document.getElementById("appRoot").style.display = "block";
+document.getElementById("userBadge").textContent = "👤 " + session.title;
+const isAdm = session.role === "admin";
+document.querySelectorAll(".adm-only").forEach(el => el.style.display = isAdm ? "" : "none");
+draw();
+}
 function msg(t) {
-  const e = document.getElementById("toast");
-  e.textContent = t;
-  e.style.display = "block";
-  setTimeout(() => e.style.display = "none", 2200);
+const e = document.getElementById("toast");
+e.textContent = t;
+e.style.display = "block";
+setTimeout(() => e.style.display = "none", 2400);
+}
+function savePrefs() {
+prefs.theme = document.body.className;
+prefs.catF = catF;
+prefs.srt = document.getElementById("srt").value;
+prefs.rF = document.getElementById("rF").value;
+prefs.q = document.getElementById("q").value;localStorage.setItem("tit_idx_prefs", JSON.stringify(prefs));
 }
 function setTheme(t, el) {
-  document.body.className = t;
-  document.querySelectorAll("#themeBar .pill").forEach(b => b.classList.remove("on"));
-  if (el) el.classList.add("on");
+document.body.className = t;
+document.querySelectorAll("#themeBar .pill").forEach(b => b.classList.remove("on"));
+if (el) el.classList.add("on");
+savePrefs();
 }
 function pStar(v) {
-  rVal = v;
-  document.querySelectorAll("#sBox span").forEach(s => s.classList.toggle("on", +s.dataset.v <= v));
+rVal = v;
+document.querySelectorAll("#sBox span").forEach(s => s.classList.toggle("on", +s.dataset.v <= v));
 }
 function save() {
-  localStorage.setItem("tit_idx_p", JSON.stringify(p));
-  localStorage.setItem("tit_idx_r", JSON.stringify(r));
+localStorage.setItem("tit_idx_p", JSON.stringify(p));
+localStorage.setItem("tit_idx_r", JSON.stringify(r));
 }
 function st(id) {
-  const l = r.filter(x => x.pid === id);
-  return l.length ? {a: Number((l.reduce((s, x) => s + x.rt, 0) / l.length).toFixed(1)), c: l.length} : {a: 0, c: 0};
-}function openModal(id) { document.getElementById(id).style.display = "flex"; }
+const l = r.filter(x => x.pid === id);
+return l.length ? {a: Number((l.reduce((s, x) => s + x.rt, 0) / l.length).toFixed(1)), c: l.length} : {a: 0, c: 0};
+}
+function openModal(id) { document.getElementById(id).style.display = "flex"; }
 function cls() { ["mR", "mP", "mRep"].forEach(id => document.getElementById(id).style.display = "none"); }
-function openRev(id) {
-  if (!p.length) return;
-  cur = id; pStar(5);
-  const pr = p.find(x => x.id === id);
-  document.getElementById("mRT").textContent = "Отзыв: " + (pr ? pr.name : "");
-  openModal("mR");
+function openProdModal(id = null) {
+editProdId = id;
+const pr = id ? p.find(x => x.id === id) : null;
+document.getElementById("mPT").textContent = pr ? "Редактировать карточку" : "Новая карточка товара";
+document.getElementById("pn").value = pr ? pr.name : "";
+document.getElementById("pc").value = pr ? pr.cat : "Сервисы АЗС";
+document.getElementById("pd").value = pr ? pr.desc : "";
+openModal("mP");
+}
+function saveP() {
+const n = document.getElementById("pn").value.trim();
+if (!n) return alert("Введите название");
+const cat = document.getElementById("pc").value;
+const desc = document.getElementById("pd").value.trim() || "Сервис компании";
+if (editProdId) {
+const pr = p.find(x => x.id === editProdId);
+if (pr) { pr.name = n; pr.cat = cat; pr.desc = desc; }
+msg("Карточка обновлена!");
+} else {
+p.push({id: Date.now(), code: "TIT-" + String(p.length + 1).padStart(2, "0"), cat, name: n, desc});
+msg("Карточка добавлена!");
+}
+save(); cls(); draw();
+}
+function openRev(pid = null, revId = null) {
+if (!p.length) return alert("Сначала создайте хотя бы одну карточку товара");
+editRevId = revId;
+const sel = document.getElementById("rProdSel");
+sel.innerHTML = p.map(x => <option value="${x.id}">${x.code} — ${x.name}</option>).join("");
+if (revId) {
+const rv = r.find(x => x.id === revId);
+document.getElementById("mRT").textContent = "Редактировать отзыв";
+sel.value = rv.pid;
+document.getElementById("ra").value = rv.a;
+document.getElementById("rx").value = rv.t;
+pStar(rv.rt);
+} else {
+document.getElementById("mRT").textContent = "Оставить отзыв";
+sel.value = pid || cur || p[0].id;
+document.getElementById("ra").value = session && session.role === "user" ? "Сотрудник Татнефть" : "";
+document.getElementById("rx").value = "";
+pStar(5);
+}
+openModal("mR");
+}
+function saveR() {
+const t = document.getElementById("rx").value.trim();
+if (!t) return alert("Введите текст отзыва");
+const pid = Number(document.getElementById("rProdSel").value);
+const a = document.getElementById("ra").value.trim() || "Сотрудник Татнефть";
+if (editRevId) {
+const rv = r.find(x => x.id === editRevId);
+if (rv) { rv.pid = pid; rv.a = a; rv.rt = rVal; rv.t = t; }
+msg("Отзыв обновлён!");
+} else {
+r.push({id: Date.now(), pid, a, rt: rVal, t, dt: new Date().toLocaleDateString("ru-RU"), lk: 0, rep: ""});
+msg("Отзыв опубликован!");
+}
+save(); cls(); draw();
 }
 function openRep(id) {
-  repId = id;
-  const v = r.find(x => x.id === id);
-  document.getElementById("repT").value = v ? (v.rep || "") : "";
-  openModal("mRep");
-}
-function delP(id) {if (!confirm("Удалить карточку?")) return;
-  p = p.filter(z => z.id !== id);
-  r = r.filter(z => z.pid !== id);
-  if (cur === id) cur = null;
-  save(); draw(); msg("Карточка удалена");
-}
-function delR(id) {
-  r = r.filter(z => z.id !== id);
-  save(); draw(); msg("Отзыв удалён");
-}
-function lkR(id) {
-  const v = r.find(x => x.id === id);
-  if (v) v.lk = (v.lk || 0) + 1;
-  save(); draw();
+repId = id;
+const v = r.find(x => x.id === id);
+document.getElementById("repT").value = v ? (v.rep || "") : "";
+openModal("mRep");
 }
 function saveRep() {
-  const v = r.find(x => x.id === repId);
-  if (v) v.rep = document.getElementById("repT").value.trim();
-  save(); cls(); draw(); msg("Ответ сохранён");
+const v = r.find(x => x.id === repId);
+if (v) v.rep = document.getElementById("repT").value.trim();
+save(); cls(); draw(); msg("Ответ сохранён");
 }
-function expCSV() {
-  let c = "\uFEFFКод;Наименование;Категория;Рейтинг;Отзывы\n";
-  p.forEach(i => { const x = st(i.id); c += i.code + ";" + i.name + ";" + i.cat + ";" + x.a + ";" + x.c + "\n"; });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([c], {type: "text/csv;charset=utf-8;"}));
-  a.download = "tatitneft_report.csv";
-  a.click();
-  msg("Отчёт Excel скачан");
+function delP(id) {
+if (!confirm("Удалить карточку и все её отзывы?")) return;
+p = p.filter(z => z.id !== id);
+r = r.filter(z => z.pid !== id);
+if (cur === id) cur = null;
+save(); draw(); msg("Карточка удалена");
+}
+function delR(id) {
+if (!confirm("Удалить этот отзыв?")) return;
+r = r.filter(z => z.id !== id);
+save(); draw(); msg("Отзыв удалён");
+}
+function lkR(id) {
+const v = r.find(x => x.id === id);
+if (v) v.lk = (v.lk || 0) + 1;
+save(); draw();
+}function expCSV() {
+let c = "\uFEFFСВОДКА ПО ПРОДУКТАМ\nКод;Наименование;Категория;Рейтинг;Кол-во отзывов\n";
+p.forEach(i => { const x = st(i.id); c += ${i.code};"${i.name}";${i.cat};${x.a};${x.c}\n; });
+c += "\nДЕТАЛИЗАЦИЯ ОТЗЫВОВ\nДата;Продукт;Автор;Оценка;Текст отзыва;Ответ компании\n";
+r.forEach(v => {
+const pr = p.find(x => x.id === v.pid);
+c += ${v.dt};"${pr ? pr.name : ""}";"${v.a}";${v.rt};"${v.t.replace(/"/g,'""')}";"${(v.rep||"").replace(/"/g,'""')}"\n;
+});
+const a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([c], {type: "text/csv;charset=utf-8;"}));
+a.download = "tatitneft_report.csv";
+a.click();
+msg("Расширенный отчёт Excel скачан");
+}
+function expJSON() {
+const data = JSON.stringify({p, r}, null, 2);
+const a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([data], {type: "application/json"}));
+a.download = "tatitneft_backup.json";
+a.click();
+msg("Резервная копия базы скачана");
+}
+function impJSON(e) {
+const file = e.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = ev => {
+try {
+const obj = JSON.parse(ev.target.result);
+if (Array.isArray(obj.p) && Array.isArray(obj.r)) {
+p = obj.p; r = obj.r; cur = null;
+save(); draw(); msg("База данных успешно загружена!");
+} else alert("Неверный формат файла");
+} catch { alert("Ошибка чтения файла"); }
+};
+reader.readAsText(file);
+e.target.value = "";
 }
 function simRev() {
-  if (!p.length) return;
-  const pr = p[Math.floor(Math.random() * p.length)];
-  const names = ["Айрат Сафин", "Гульназ Валиева", "Ильдар Закиров"];
-  r.push({id: Date.now(), pid: pr.id, a: names[Math.floor(Math.random() * names.length)], rt: 5, t: "Интеграция работает отлично, данные обновляются сразу.", dt: new Date().toLocaleDateString("ru-RU"), lk: 0, rep: ""});
-  save(); draw(); msg("Добавлен отзыв к «" + pr.name + "»");
-}
-function addR() {
-  const t = document.getElementById("rx").value.trim();
-  if (!t) return alert("Введите текст отзыва");
-  r.push({id: Date.now(), pid: cur, a: document.getElementById("ra").value.trim() || "Сотрудник Татнефть", rt: rVal, t: t, dt: new Date().toLocaleDateString("ru-RU"), lk: 0, rep: ""});
-  save(); document.getElementById("rx").value = ""; cls(); draw(); msg("Отзыв опубликован!");
-}
-function addP() {
-  const n = document.getElementById("pn").value.trim();
-  if (!n) return alert("Введите название");
-  p.push({id: Date.now(), code: "TIT-0" + (p.length + 1), cat: document.getElementById("pc").value, name: n, desc: document.getElementById("pd").value.trim() || "Сервис компании"});
-  save(); document.getElementById("pn").value = ""; document.getElementById("pd").value = ""; cls(); draw(); msg("Карточка добавлена!");
+if (!p.length) return;
+const pr = p[Math.floor(Math.random() * p.length)];
+const names = ["Айрат Сафин", "Гульназ Валиева", "Ильдар Закиров", "Тимур Нуриев", "Лейсан Ахметова"];
+const texts = [
+"Интеграция работает отлично, данные обновляются сразу.",
+"Очень помогает в ежедневной работе отдела, спасибо разработчикам.",
+"Хотелось бы добавить ещё выгрузку в PDF, в остальном супер!"
+];
+const score = Math.random() > 0.25 ? 5 : 4;
+r.push({id: Date.now(), pid: pr.id, a: names[Math.floor(Math.random() * names.length)], rt: score, t: texts[Math.floor(Math.random() * texts.length)], dt: new Date().toLocaleDateString("ru-RU"), lk: 0, rep: ""});
+save(); draw(); msg("Добавлен тест-отзыв к «" + pr.name + "»");
 }
 function rst() {
-  localStorage.removeItem("tit_idx_p");
-  localStorage.removeItem("tit_idx_r");
-  p = JSON.parse(JSON.stringify(iP));
-  r = JSON.parse(JSON.stringify(iR));
-  cur = null; catF = "Все"; draw(); msg("Данные сброшены");
+if (!confirm("Сбросить все изменения к исходным данным?")) return;
+localStorage.removeItem("tit_idx_p");
+localStorage.removeItem("tit_idx_r");
+p = JSON.parse(JSON.stringify(iP));
+r = JSON.parse(JSON.stringify(iR));
+cur = null; catF = "Все"; savePrefs(); draw(); msg("Данные сброшены");
 }
-
 function draw() {
-  const cp = document.getElementById("catPills");
-  cp.innerHTML = "";
-  ["Все", ...Object.keys(catMeta)].forEach(c => {
-    const b = document.createElement("button");
-    b.className = "pill" + (catF === c ? " on" : "");
-    b.textContent = c;
-    b.onclick = () => { catF = c; draw(); };
-    cp.append(b);
-  });
-
-  const q = document.getElementById("q").value.toLowerCase();
-  const sb = document.getElementById("srt").value;
-  let items = p.filter(i => (catF === "Все" || i.cat === catF) && (i.name.toLowerCase().includes(q) || (i.code || "").toLowerCase().includes(q))).map(i => ({...i, st: st(i.id)}));
-  if (sb === "rate") items.sort((a, b) => b.st.a - a.st.a);
-  if (sb === "revs") items.sort((a, b) => b.st.c - a.st.c);
-  document.getElementById("cntLbl").textContent = items.length + " записей";
-
-  const pl = document.getElementById("prodList");
-  pl.innerHTML = "";
-  items.forEach(i => {
-    const m = catMeta[i.cat] || catMeta["Корп. ПО"], x = i.st;
-    const card = document.createElement("div");
-    card.className = "pcard" + (cur === i.id ? " active" : "");
-    card.onclick = () => { cur = i.id; draw(); };
-
-    const cov = document.createElement("div");
-    cov.className = "pcover";
-    cov.style.backgroundImage = 'linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.8)),url("' + m.img + '")';
-    const tag = document.createElement("span");
-    tag.style.cssText = "background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;font-size:11px";tag.textContent = i.code + " • " + m.ic + " " + i.cat;
-    cov.append(tag);
-
-    const bd = document.createElement("div");
-    bd.className = "pbody";
-    const nm = document.createElement("b");
-    nm.textContent = i.name;
-    const ds = document.createElement("p");
-    ds.style.cssText = "font-size:12px;color:var(--muted);margin:5px 0 10px";
-    ds.textContent = i.desc;
-
-    const r1 = document.createElement("div");
-    r1.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px";
-    const bdg = document.createElement("span");
-    bdg.className = "badge";
-    bdg.textContent = x.c ? x.a + " ★" : "—";
-    const cnt = document.createElement("small");
-    cnt.style.color = "var(--muted)";
-    cnt.textContent = "Отзывов: " + x.c;
-    r1.append(bdg, cnt);
-
-    const btns = document.createElement("div");
-    btns.style.cssText = "display:flex;gap:5px";
-    const b1 = document.createElement("button");
-    b1.className = "pill";
-    b1.style.cssText = "flex:1;padding:4px 8px";
-    b1.textContent = "+ Отзыв";
-    b1.onclick = e => { e.stopPropagation(); openRev(i.id); };
-    const b2 = document.createElement("button");
-    b2.className = "pill";
-    b2.style.cssText = "padding:4px 8px;color:#EF4444";
-    b2.textContent = "✕";
-    b2.onclick = e => { e.stopPropagation(); delP(i.id); };
-    btns.append(b1, b2);
-
-    bd.append(nm, ds, r1, btns);
-    card.append(cov, bd);
-    pl.append(card);
-  });
-
-  const cg = document.getElementById("catGrid");
-  cg.innerHTML = "";
-  Object.keys(catMeta).forEach(c => {
-    const m = catMeta[c], cIds = p.filter(x => x.cat === c).map(x => x.id), cr = r.filter(x => cIds.includes(x.pid));
-    const avg = cr.length ? (cr.reduce((a, b) => a + b.rt, 0) / cr.length).toFixed(1) : "0.0";
-    const pct = Math.round((Number(avg) / 5) * 100);
-
-    const cd = document.createElement("div");
-    cd.className = "ccard" + (catF === c ? " active" : "");
-    cd.style.backgroundImage = 'url("' + m.img + '")';
-    cd.onclick = () => { catF = catF === c ? "Все" : c; draw(); };
-
-    const sm = document.createElement("small");
-    sm.style.cssText = "text-transform:uppercase;font-weight:bold";
-    sm.textContent = m.ic + " " + c;
-
-    const bot = document.createElement("div");
-    const big = document.createElement("div");
-    big.style.cssText = "font-size:24px;font-weight:800";
-    big.textContent = avg + " ★";
-    const sub = document.createElement("small");
-
+const isAdm = session && session.role === "admin";
+const cp = document.getElementById("catPills");
+cp.innerHTML = "";
+["Все", ...Object.keys(catMeta)].forEach(c => {
+const b = document.createElement("button");
+b.className = "pill" + (catF === c ? " on" : "");
+b.textContent = c;
+b.onclick = () => { catF = c; savePrefs(); draw(); };
+cp.append(b);
+});
+const q = document.getElementById("q").value.toLowerCase();
+const sb = document.getElementById("srt").value;
+let items = p.filter(i => (catF === "Все" || i.cat === catF) && (
+i.name.toLowerCase().includes(q) ||
+(i.code || "").toLowerCase().includes(q) ||
+(i.desc || "").toLowerCase().includes(q)
+)).map(i => ({...i, st: st(i.id)}));
+if (sb === "rate") items.sort((a, b) => b.st.a - a.st.a);
+if (sb === "revs") items.sort((a, b) => b.st.c - a.st.c);
+if (sb === "name") items.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+document.getElementById("cntLbl").textContent = items.length + " записей";
+const pl = document.getElementById("prodList");
+pl.innerHTML = "";
+items.forEach(i => {
+const m = catMeta[i.cat] || catMeta["Корп. ПО"], x = i.st;
+const card = document.createElement("div");
+card.className = "pcard" + (cur === i.id ? " active" : "");
+card.onclick = () => { cur = (cur === i.id ? null : i.id); draw(); };
+const cov = document.createElement("div");
+cov.className = "pcover";
+cov.style.background = m.bg;
+const tag = document.createElement("span");
+tag.style.cssText = "background:rgba(0,0,0,.4);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600";tag.textContent = i.code + " • " + m.ic + " " + i.cat;
+cov.append(tag);
+const bd = document.createElement("div");
+bd.className = "pbody";
+const nm = document.createElement("b");
+nm.textContent = i.name;
+const ds = document.createElement("p");
+ds.style.cssText = "font-size:12px;color:var(--muted);margin:5px 0 10px";
+ds.textContent = i.desc;
+const r1 = document.createElement("div");
+r1.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px";
+const bdg = document.createElement("span");
+bdg.className = "badge";
+bdg.textContent = x.c ? x.a + " ★" : "—";
+const cnt = document.createElement("small");
+cnt.style.color = "var(--muted)";
+cnt.textContent = "Отзывов: " + x.c;
+r1.append(bdg, cnt);
+const btns = document.createElement("div");
+btns.style.cssText = "display:flex;gap:5px";
+const b1 = document.createElement("button");
+b1.className = "pill";
+b1.style.cssText = "flex:1;padding:4px 8px";
+b1.textContent = "+ Отзыв";
+b1.onclick = e => { e.stopPropagation(); openRev(i.id); };
+btns.append(b1);
+if (isAdm) {
+const bEdit = document.createElement("button");
+bEdit.className = "pill";
+bEdit.style.cssText = "padding:4px 8px";
+bEdit.title = "Редактировать";
+bEdit.textContent = "✎";
+bEdit.onclick = e => { e.stopPropagation(); openProdModal(i.id); };
+const b2 = document.createElement("button");
+b2.className = "pill";
+b2.style.cssText = "padding:4px 8px;color:#EF4444";
+b2.title = "Удалить";
+b2.textContent = "✕";
+b2.onclick = e => { e.stopPropagation(); delP(i.id); };
+btns.append(bEdit, b2);
+}
+bd.append(nm, ds, r1, btns);
+card.append(cov, bd);
+pl.append(card);
+});
+const cg = document.getElementById("catGrid");
+cg.innerHTML = "";
+Object.keys(catMeta).forEach(c => {
+const m = catMeta[c], cIds = p.filter(x => x.cat === c).map(x => x.id), cr = r.filter(x => cIds.includes(x.pid));
+const avg = cr.length ? (cr.reduce((a, b) => a + b.rt, 0) / cr.length).toFixed(1) : "0.0";
+const pct = Math.round((Number(avg) / 5) * 100);
+const cd = document.createElement("div");
+cd.className = "ccard" + (catF === c ? " active" : "");
+cd.style.background = m.bg;
+cd.onclick = () => { catF = catF === c ? "Все" : c; savePrefs(); draw(); };
+const sm = document.createElement("small");
+sm.style.cssText = "text-transform:uppercase;font-weight:bold";
+sm.textContent = m.ic + " " + c;
+const bot = document.createElement("div");
+const big = document.createElement("div");
+big.style.cssText = "font-size:24px;font-weight:800";
+big.textContent = avg + " ★";
+const sub = document.createElement("small");
 sub.textContent = cr.length + " отзывов в категории";
 const pb = document.createElement("div");
 pb.className = "pbar";
@@ -364,6 +530,8 @@ cg.append(cd);
 });
 document.getElementById("k1").textContent = p.length;
 document.getElementById("k4").textContent = r.length;
+const noRepCnt = r.filter(x => !x.rep).length;
+document.getElementById("k4s").textContent = "Без ответа: " + noRepCnt;
 const allAvg = r.length ? (r.reduce((a, b) => a + b.rt, 0) / r.length).toFixed(1) : "0.0";
 document.getElementById("k2").textContent = allAvg + " ★";
 const sorted = [...p.map(i => ({...i, st: st(i.id)}))].sort((a, b) => b.st.a - a.st.a);
@@ -377,29 +545,53 @@ document.getElementById("k3s").textContent = "Нет оценок";
 const ap = p.find(x => x.id === cur);
 document.getElementById("rt").textContent = ap ? "Отзывы: " + ap.name : "Все отзывы";
 document.getElementById("bAll").style.display = ap ? "inline-block" : "none";
-let l = cur ? r.filter(x => x.pid === cur) : r;
+let baseRevs = cur ? r.filter(x => x.pid === cur) : r;
+const db = document.getElementById("distBox");
+db.innerHTML = [5, 4, 3, 2, 1].map(star => {const cnt = baseRevs.filter(x => x.rt === star).length;
+const pct = baseRevs.length ? Math.round((cnt / baseRevs.length) * 100) : 0;
+return <div class="dist-row"><span style="width:26px">${star} ★</span><div class="dist-bar"><div class="dist-fill" style="width:${pct}%"></div></div><span style="width:24px;text-align:right;color:var(--muted)">${cnt}</span></div>;
+}).join("");
+let l = [...baseRevs];
 const rf = document.getElementById("rF").value;
+const rq = document.getElementById("rq").value.toLowerCase();
 if (rf === "pos") l = l.filter(x => x.rt >= 4);
 if (rf === "crit") l = l.filter(x => x.rt <= 3);
+if (rf === "norep") l = l.filter(x => !x.rep);
+if (rq) l = l.filter(x => x.t.toLowerCase().includes(rq) || x.a.toLowerCase().includes(rq));
 const rl = document.getElementById("revList");
 rl.innerHTML = "";
+if (!l.length) {
+rl.innerHTML = <p style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">Отзывы не найдены</p>;
+return;
+}
 l.slice().reverse().forEach(v => {
-const pr = p.find(x => x.id === v.pid);const dv = document.createElement("div");
+const pr = p.find(x => x.id === v.pid);
+const dv = document.createElement("div");
 dv.className = "rev";
 const hd = document.createElement("div");
-hd.style.cssText = "display:flex;justify-content:space-between";
+hd.style.cssText = "display:flex;justify-content:space-between;align-items:center";
 const au = document.createElement("b");
 au.textContent = v.a;
 const rb = document.createElement("div");
 const stB = document.createElement("b");
 stB.style.color = "#F59E0B";
 stB.textContent = v.rt + " ★ ";
+rb.append(stB);
+if (isAdm) {
+const edB = document.createElement("button");
+edB.className = "pill";
+edB.style.cssText = "padding:2px 7px;margin-right:4px";
+edB.title = "Редактировать отзыв";
+edB.textContent = "✎";
+edB.onclick = () => openRev(v.pid, v.id);
 const dl = document.createElement("button");
 dl.className = "pill";
 dl.style.cssText = "padding:2px 7px;color:#EF4444";
+dl.title = "Удалить отзыв";
 dl.textContent = "✕";
 dl.onclick = () => delR(v.id);
-rb.append(stB, dl);
+rb.append(edB, dl);
+}
 hd.append(au, rb);
 const sm = document.createElement("small");
 sm.style.color = "var(--pri)";
@@ -423,49 +615,32 @@ lkB.className = "pill";
 lkB.style.padding = "3px 9px";
 lkB.textContent = "👍 " + (v.lk || 0);
 lkB.onclick = () => lkR(v.id);
+ft.append(lkB);
+if (isAdm) {
 const rpB = document.createElement("button");
 rpB.className = "pill";
 rpB.style.padding = "3px 9px";
-rpB.textContent = "Ответить";
+rpB.textContent = v.rep ? "Изменить ответ" : "Ответить";
 rpB.onclick = () => openRep(v.id);
-ft.append(lkB, rpB);
+ft.append(rpB);
+}
 dv.append(ft);
 rl.append(dv);
 });
 }
-draw();
-window.draw = () => {
-  $("catPills").innerHTML = ["Все", ...Object.keys(catMeta)].map(c => `<button class="pill ${catF === c ? "on" : ""}" onclick="catF='${c}';draw()">${c}</button>`).join("");
-  const q = $("q").value.toLowerCase(), sb = $("srt") ? $("srt").value : "def";
-  let items = p.filter(i => (catF === "Все" || i.cat === catF) && i.name.toLowerCase().includes(q)).map(i => ({...i, st: st(i.id)}));
-  if (sb === "rate") items.sort((a, b) => b.st.a - a.st.a);
-  if (sb === "revs") items.sort((a, b) => b.st.c - a.st.c);
-  if ($("cntLbl")) $("cntLbl").textContent = items.length + " шт.";
-
-  $("prodList").innerHTML = items.map(i => {
-    const m = catMeta[i.cat] || catMeta["Корп. ПО"], x = i.st;
-    return `<div class="pcard ${cur === i.id ? "active" : ""}" onclick="cur=${i.id};draw()"><div class="pcover" style="background-image:linear-gradient(transparent,rgba(0,0,0,.8)),url('${m.img}')"><span style="background:rgba(0,0,0,.6);padding:2px 6px;border-radius:5px;font-size:11px">${m.ic} ${i.cat}</span></div><div class="pbody"><b>${i.name}</b><p style="font-size:12px;color:var(--muted);margin:4px 0">${i.desc}</p><div style="display:flex;justify-content:space-between;margin:6px 0"><span class="badge">${x.c ? x.a + " ★" : "—"}</span><small>Отзывов: ${x.c}</small></div><button class="pill" onclick="event.stopPropagation();openRev(${i.id})">+ Отзыв</button> <button class="pill" style="color:#EF4444" onclick="event.stopPropagation();delP(${i.id})">✕</button></div></div>`;
-  }).join("");
-
-  $("catGrid").innerHTML = Object.keys(catMeta).map(c => {
-    const m = catMeta[c], cIds = p.filter(x => x.cat === c).map(x => x.id), cr = r.filter(x => cIds.includes(x.pid));
-    const avg = cr.length ? (cr.reduce((a, b) => a + b.rt, 0) / cr.length).toFixed(1) : "0.0";
-    return `<div class="ccard ${catF === c ? "active" : ""}" style="background-image:url('${m.img}')" onclick="catF=catF==='${c}'?'Все':'${c}';draw()"><small>${m.ic} ${c}</small><div><div style="font-size:22px;font-weight:bold">${avg} ★</div><small>${cr.length} отзывов</small></div></div>`;
-  }).join("");
-
-  $("k1").textContent = p.length; $("k4").textContent = r.length;
-  $("k2").textContent = (r.length ? (r.reduce((a, b) => a + b.rt, 0) / r.length).toFixed(1) : "0.0") + " ★";
-  const top = [...items].sort((a, b) => b.st.a - a.st.a)[0];
-  $("k3").textContent = (top && top.st.c) ? top.name : "—";
-
-  const ap = p.find(x => x.id === cur);
-  $("rt").textContent = ap ? "Отзывы: " + ap.name : "Все отзывы";
-  $("bAll").style.display = ap ? "inline-block" : "none";
-  $("revList").innerHTML = (cur ? r.filter(x => x.pid === cur) : r).slice().reverse().map(v => {
-    const pr = p.find(x => x.id === v.pid), rp = v.rep ? `<div class="rep"><b>Ответ:</b> ${v.rep}</div>` : "";
-    return `<div class="rev"><div style="display:flex;justify-content:space-between"><b>${v.a}</b><span><b style="color:#F59E0B">${v.rt} ★</b> <button class="pill" onclick="delR(${v.id})">✕</button></span></div><small style="color:var(--pri)">${pr ? pr.name : ""}</small><p style="margin:5px 0">${v.t}</p>${rp}<button class="pill" onclick="lkR(${v.id})">👍 ${v.lk || 0}</button> <button class="pill" onclick="openRep(${v.id})">Ответить</button></div>`;
-  }).join("");
-};
-draw();</script>
-</body>
-</html>
+// Восстановление настроек при запуске
+document.body.className = prefs.theme || "";
+if (prefs.theme === "light") {
+document.getElementById("thDark").classList.remove("on");
+document.getElementById("thLight").classList.add("on");
+}
+document.getElementById("q").value = prefs.q || "";
+document.getElementById("srt").value = prefs.srt || "def";
+document.getElementById("rF").value = prefs.rF || "all";
+window.addEventListener("keydown", e => { if (e.key === "Escape") cls(); });
+window.addEventListener("scroll", () => {
+document.getElementById("topBtn").style.display = window.scrollY > 250 ? "block" : "none";
+});
+applySession();
+.ccard.active{border-color:#F59E0B;box-shadow:0 0 0 2px rgba(245,158,11,.3)}
+.ccard *{position:relative;z-index:1;color:#fff}
