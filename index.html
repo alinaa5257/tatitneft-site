@@ -635,9 +635,6 @@ if (prefs.theme === "light") {
 document.getElementById("thDark").classList.remove("on");
 document.getElementById("thLight").classList.add("on");
 }
-document.getElementById("q").value = prefs.q || "";
-document.getElementById("srt").value = prefs.srt || "def";
-document.getElementById("rF").value = prefs.rF || "all";
 window.addEventListener("keydown", e => { if (e.key === "Escape") cls(); });
 window.addEventListener("scroll", () => {
 document.getElementById("topBtn").style.display = window.scrollY > 250 ? "block" : "none";
