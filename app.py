@@ -1,108 +1,158 @@
-import json, os, threading, webbrowser
+import csv
+import io
+import random
+import sqlite3
 from datetime import datetime
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from flask import Flask, request, redirect, url_for, render_template, Response
 
-DB = "tatitneft.json"
-INIT = {
-    "p": [
-        {"id": 1, "cat": "Сервисы АЗС", "name": "Мобильное приложение АЗС Татнефть", "desc": "Бесконтактная заправка и бонусная карта."},
-        {"id": 2, "cat": "1С и АСУ", "name": "Модуль 1С:УАТ Нефтесервис", "desc": "Учёт путевых листов, ГСМ и мониторинг техники."},
-        {"id": 3, "cat": "TANECO", "name": "Моторное масло TANECO Premium 5W-40", "desc": "Синтетическое моторное масло для двигателей."},
-        {"id": 4, "cat": "Корп. ПО", "name": "Корпоративный портал ИТ-поддержки", "desc": "Единое окно обращений сотрудников Татнефть."}
-    ],
-    "r": [
-        {"pid": 1, "a": "Рустем Галеев", "rt": 5, "t": "Удобно заправляться не выходя из машины.", "dt": "02.12.2026"},
-        {"pid": 1, "a": "Елена Соколова", "rt": 4, "t": "Отличное приложение, бонусы приходят сразу.", "dt": "05.12.2026"},
-        {"pid": 2, "a": "Марат Хабибуллин", "rt": 5, "t": "Обработка путевых листов ускорилась в 3 раза.", "dt": "28.11.2026"},
-        {"pid": 3, "a": "Дмитрий Волков", "rt": 5, "t": "Отличный запуск двигателя в морозы.", "dt": "01.12.2026"},
-        {"pid": 4, "a": "Алина Миннуллина", "rt": 5, "t": "Понятный интерфейс, заявки решаются быстро.", "dt": "07.12.2026"}
-    ]
+app = Flask(__name__)
+DB = "tatitneft.db"
+
+CATS = {
+    "Сервисы АЗС": "https://unsplash.com",
+    "1С и АСУ": "https://unsplash.com",
+    "TANECO": "https://unsplash.com",
+    "Корп. ПО": "https://unsplash.com",
 }
 
-def read_db():
-    if os.path.exists(DB):
-        with open(DB, "r", encoding="utf-8") as f: return json.load(f)
-    write_db(INIT)
-    return INIT
+def db():
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
 
-def write_db(d):
-    with open(DB, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False)
+def init_db():
+    conn = db()
+    conn.execute("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, category TEXT, name TEXT, description TEXT)")
+    conn.execute("CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER, author TEXT, rating INTEGER, comment TEXT, reply TEXT DEFAULT '', likes INTEGER DEFAULT 0, created_at TEXT, FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE)")
+    if conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0:
+        conn.executemany("INSERT INTO products (code, category, name, description) VALUES (?, ?, ?, ?)", [
+            ("TIT-01", "Сервисы АЗС", "Мобильное приложение АЗС Татнефть", "Бесконтактная заправка и бонусная карта"),
+            ("TIT-02", "1С и АСУ", "Модуль 1С:УАТ Нефтесервис", "Учёт путевых листов, ГСМ и спецтехники"),
+            ("TIT-03", "TANECO", "Моторное масло TANECO Premium 5W-40", "Синтетическое моторное масло"),
+            ("TIT-04", "Корп. ПО", "Корпоративный портал ИТ-поддержки", "Единое окно заявок сотрудников ТатИТнефть"),
+        ])
+        conn.executemany("INSERT INTO reviews (product_id, author, rating, comment, reply, likes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", [
+            (1, "Рустем Галеев", 5, "Удобно заправляться не выходя из машины.", "Благодарим за отзыв!", 5, "10.12.2026"),
+            (1, "Елена Соколова", 4, "Отличное приложение, бонусы приходят сразу.", "", 2, "09.12.2026"),
+            (2, "Марат Хабибуллин", 5, "Обработка путевых листов ускорилась в 3 раза.", "", 7, "08.12.2026"),
+            (3, "Дмитрий Волков", 5, "Отличный запуск двигателя в сильные морозы.", "", 6, "07.12.2026"),
+            (4, "Алина Миннуллина", 5, "Понятный интерфейс, заявки решаются быстро.", "Спасибо за оценку!", 3, "11.12.2026"),
+        ])
+    conn.commit()
+    conn.close()
 
-PAGE = """<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>ООО ТатИТнефть</title>
-<style>
-body{font-family:Arial;background:#F4F6F9;color:#1E293B;margin:0}
-.top{background:#fff;padding:15px 30px;border-bottom:3px solid #007A3D;display:flex;justify-content:space-between;align-items:center}
-.wrap{max-width:1100px;margin:20px auto;padding:0 15px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
-.kpi,.box{background:#fff;padding:18px;border-radius:10px;border:1px solid #E2E8F0}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
-button{background:#007A3D;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold}
-button.sec{background:#E2E8F0;color:#1E293B}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 6px;border-bottom:1px solid #E2E8F0;text-align:left}
-.badge{background:#E6F4EC;color:#007A3D;padding:3px 8px;border-radius:10px;font-weight:bold}
-.rev{background:#F8FAFC;border:1px solid #E2E8F0;padding:10px;border-radius:8px;margin-bottom:8px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);justify-content:center;align-items:center}
-.mcard{background:#fff;padding:20px;border-radius:10px;width:360px}
-input,select,textarea{width:100%;padding:8px;margin:5px 0 10px;border:1px solid #CBD5E1;border-radius:6px;box-sizing:border-box}
-</style></head><body>
-<div class="top"><b style="color:#007A3D;font-size:18px">ООО «ТатИТнефть» | Модуль карточек и отзывов</b>
-<button onclick="document.getElementById('mA').style.display='flex'">+ Добавить карточку</button></div>
-<div class="wrap"><div class="kpis">
-<div class="kpi"><small>Всего карточек</small><h2 id="k1" style="margin:5px 0">0</h2></div>
-<div class="kpi"><small>Средний рейтинг</small><h2 id="k2" style="margin:5px 0">0.0 ★</h2></div>
-<div class="kpi"><small>Всего отзывов</small><h2 id="k3" style="margin:5px 0">0</h2></div>
-</div><div class="grid"><div class="box"><h3 style="margin-top:0">Карточки продуктов</h3>
-<input id="q" placeholder="Поиск..." oninput="draw()">
-<table><thead><tr><th>Название</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
-<div class="box"><h3 id="rt" style="margin-top:0">Отзывы</h3><div id="rl" style="max-height:380px;overflow-y:auto"></div></div></div></div>
-<div class="modal" id="mR"><div class="mcard"><h3>Оставить отзыв</h3>
-<input id="ra" placeholder="Ваше имя"><select id="rr"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
-<textarea id="rx" rows="3" placeholder="Комментарий..."></textarea>
-<button onclick="addR()">Опубликовать</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
-<div class="modal" id="mA"><div class="mcard"><h3>Новая карточка</h3>
-<input id="pn" placeholder="Название"><select id="pc"><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select>
-<textarea id="pd" rows="2" placeholder="Описание"></textarea>
-<button onclick="addP()">Создать</button> <button class="sec" onclick="cls()">Отмена</button></div></div>
-<script>
-let db={p:[],r:[]}, cur=null;
-async function load(){db=await(await fetch('/api')).json();draw();}
-function st(id){const l=db.r.filter(x=>x.pid===id);return l.length?{a:(l.reduce((s,x)=>s+x.rt,0)/l.length).toFixed(1),c:l.length}:{a:0,c:0};}
-function draw(){
-document.getElementById('k1').innerText=db.p.length;document.getElementById('k3').innerText=db.r.length;
-const s=db.r.reduce((a,b)=>a+b.rt,0);document.getElementById('k2').innerText=(db.r.length?(s/db.r.length).toFixed(1):'0.0')+' ★';
-const q=document.getElementById('q').value.toLowerCase();
-document.getElementById('tb').innerHTML=db.p.filter(p=>p.name.toLowerCase().includes(q)).map(p=>{const x=st(p.id);return `<tr><td><b>${p.name}</b><br><small>${p.desc}</small></td><td>${p.cat}</td><td><span class="badge">${x.c?x.a+' ★':'—'}</span></td><td>${x.c}</td><td><button class="sec" onclick="opR(${p.id})">+ Отзыв</button></td></tr>`;}).join('');
-const l=cur?db.r.filter(x=>x.pid===cur):db.r;
-document.getElementById('rl').innerHTML=l.slice().reverse().map(r=>`<div class="rev"><b>${r.a}</b> — <b style="color:#F59E0B">${r.rt} ★</b><p style="margin:4px 0">${r.t}</p><small>${r.dt}</small></div>`).join('');
-}
-function opR(id){cur=id;document.getElementById('mR').style.display='flex';draw();}
-function cls(){document.getElementById('mR').style.display='none';document.getElementById('mA').style.display='none';}
-async function addR(){const t=document.getElementById('rx').value.trim();if(!t)return;await fetch('/rev',{method:'POST',body:JSON.stringify({pid:cur,a:document.getElementById('ra').value||'Сотрудник',rt:+document.getElementById('rr').value,t:t})});document.getElementById('rx').value='';cls();load();}
-async function addP(){const n=document.getElementById('pn').value.trim();if(!n)return;await fetch('/prod',{method:'POST',body:JSON.stringify({name:n,cat:document.getElementById('pc').value,desc:document.getElementById('pd').value||'Описание'})});document.getElementById('pn').value='';cls();load();}
-load();
-</script></body></html>"""
+@app.route("/")
+def index():
+    theme = request.args.get("theme", "dark")
+    cat = request.args.get("cat", "all")
+    q = request.args.get("q", "").strip()
+    sort = request.args.get("sort", "id")
+    pid = request.args.get("pid", type=int)
+    conn = db()
+    all_p = conn.execute("SELECT id, name FROM products").fetchall()
+    cstats = []
+    for k, img in CATS.items():
+        row = conn.execute("SELECT COUNT(r.id) cnt, COALESCE(ROUND(AVG(r.rating),1),0.0) avg FROM products p LEFT JOIN reviews r ON p.id=r.product_id WHERE p.category=?", (k,)).fetchone()
+        cstats.append({"name": k, "img": img, "cnt": row["cnt"], "avg": row["avg"]})
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        if self.path == "/api":
-            self.send_header("Content-type", "application/json; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(json.dumps(read_db(), ensure_ascii=False).encode("utf-8"))
-        else:
-            self.send_header("Content-type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write(PAGE.encode("utf-8"))
-    def do_POST(self):
-        d = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf-8"))
-        db = read_db()
-        if self.path == "/rev": db["r"].append({"pid": d["pid"], "a": d["a"], "rt": d["rt"], "t": d["t"], "dt": datetime.now().strftime("%d.%m.%Y")})
-        if self.path == "/prod": db["p"].append({"id": len(db["p"])+1, "cat": d["cat"], "name": d["name"], "desc": d["desc"]})
-        write_db(db)
-        self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
-    def log_message(self, *a): pass
+    sql = "SELECT p.*, COALESCE(ROUND(AVG(r.rating),1),0.0) avg, COUNT(r.id) cnt FROM products p LEFT JOIN reviews r ON p.id=r.product_id WHERE 1=1"
+    prm = []
+    if cat != "all":
+        sql += " AND p.category=?"
+        prm.append(cat)
+    if q:
+        sql += " AND (p.name LIKE ? OR p.code LIKE ?)"
+        prm.extend([f"%{q}%", f"%{q}%"])
+    sql += " GROUP BY p.id ORDER BY " + ("avg DESC" if sort == "rate" else ("cnt DESC" if sort == "revs" else "p.id ASC"))
+    prods = conn.execute(sql, prm).fetchall()
 
-srv = HTTPServer(("127.0.0.1", 8085), Handler)
-threading.Timer(1.0, lambda: webbrowser.open("http://127.0.0.1:8085")).start()
-srv.serve_forever()
+    rsql = "SELECT r.*, p.name pname FROM reviews r JOIN products p ON r.product_id=p.id" + (" WHERE r.product_id=?" if pid else "") + " ORDER BY r.id DESC"
+    revs = conn.execute(rsql, [pid] if pid else []).fetchall()
+    t = conn.execute("SELECT (SELECT COUNT(*) FROM products) p, COUNT(*) r, COALESCE(ROUND(AVG(rating),1),0.0) avg, SUM(CASE WHEN reply!='' THEN 1 ELSE 0 END) rep FROM reviews").fetchone()
+    conn.close()return render_template("index.html", prods=prods, all_p=all_p, revs=revs, cstats=cstats, cats=list(CATS.keys()), totals={"p": t["p"], "r": t["r"], "avg": t["avg"], "rep": t["rep"] or 0}, theme=theme, cat=cat, q=q, sort=sort, pid=pid)
+
+@app.route("/add_p", methods=["POST"])
+def add_p():
+    conn = db()
+    n = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] + 1
+    conn.execute("INSERT INTO products (code,category,name,description) VALUES (?,?,?,?)", (f"TIT-0{n}", request.form["category"], request.form["name"], request.form["description"]))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/del_p/<int:pid>", methods=["POST"])
+def del_p(pid):
+    conn = db()
+    conn.execute("DELETE FROM products WHERE id=?", (pid,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/add_r", methods=["POST"])
+def add_r():
+    conn = db()
+    conn.execute("INSERT INTO reviews (product_id,author,rating,comment,created_at) VALUES (?,?,?,?,?)", (int(request.form["product_id"]), request.form["author"], int(request.form["rating"]), request.form["comment"], datetime.now().strftime("%d.%m.%Y")))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/rep_r/<int:rid>", methods=["POST"])
+def rep_r(rid):
+    conn = db()
+    conn.execute("UPDATE reviews SET reply=? WHERE id=?", (request.form["reply"], rid))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/lk_r/<int:rid>", methods=["POST"])
+def lk_r(rid):
+    conn = db()
+    conn.execute("UPDATE reviews SET likes=likes+1 WHERE id=?", (rid,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/del_r/<int:rid>", methods=["POST"])
+def del_r(rid):
+    conn = db()
+    conn.execute("DELETE FROM reviews WHERE id=?", (rid,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.form.get("theme", "dark")))
+
+@app.route("/sim")
+def sim():
+    conn = db()
+    ps = conn.execute("SELECT id FROM products").fetchall()
+    if ps:
+        conn.execute("INSERT INTO reviews (product_id,author,rating,comment,created_at) VALUES (?,?,?,?,?)", (random.choice(ps)["id"], random.choice(["Айрат Сафин", "Гульназ Валиева", "Ильдар Закиров"]), 5, "Стабильная работа после обновления.", datetime.now().strftime("%d.%m.%Y")))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index", theme=request.args.get("theme", "dark")))
+
+@app.route("/reset")
+def reset():
+    conn = db()
+    conn.execute("DROP TABLE IF EXISTS reviews")
+    conn.execute("DROP TABLE IF EXISTS products")
+    conn.commit()
+    conn.close()
+    init_db()
+    return redirect(url_for("index", theme=request.args.get("theme", "dark")))
+
+@app.route("/csv")
+def export_csv():
+    conn = db()
+    rows = conn.execute("SELECT p.code, p.name, p.category, COALESCE(ROUND(AVG(r.rating),1),0.0) avg, COUNT(r.id) cnt FROM products p LEFT JOIN reviews r ON p.id=r.product_id GROUP BY p.id").fetchall()
+    conn.close()
+    out = io.StringIO()
+    w = csv.writer(out, delimiter=";")
+    w.writerow(["Код", "Наименование", "Категория", "Рейтинг", "Отзывы"])
+    for r in rows:
+        w.writerow([r["code"], r["name"], r["category"], r["avg"], r["cnt"]])
+    return Response("\ufeff" + out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment;filename=tatitneft.csv"})
+
+if __name__ == "__main__":
+    init_db()
+    app.run(debug=True, port=5000)
