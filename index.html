@@ -126,11 +126,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 <div class="wrap">
   <div class="bar">
     <input id="q" placeholder="🔍 Поиск по названию, коду или описанию..." oninput="savePrefs();draw()" style="flex:2;min-width:160px">
-   <select id="srt" onchange="savePrefs();draw()" style="flex:1;min-width:140px">
-        <option value="def">По умолчанию</option>
-        <option value="rat">Высокий рейтинг</option>
-        <option value="rev">Больше отзывов</option>
-        <option value="nam">По алфавиту (А–Я)</option>
+  <select id="srt" onchange="savePrefs();draw()" style="flex:1;min-width:140px">
+        <option value="def" style="color:#0f172a;background:#fff">По умолчанию</option>
+        <option value="rat" style="color:#0f172a;background:#fff">Высокий рейтинг</option>
+        <option value="rev" style="color:#0f172a;background:#fff">Больше отзывов</option>
+        <option value="nam" style="color:#0f172a;background:#fff">По алфавиту (А–Я)</option>
       </select>
       <button class="btn b-main" onclick="openRev()">+ Добавить отзыв</button>
     </div>
@@ -164,45 +164,46 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
     </div>
 </div>
 
- <div class="modal" id="mR">
-    <div class="mbox">
-      <h3 id="mRT" style="margin-top:0">Оставить отзыв</h3>
-      <select id="rProdSel"></select>
-      <input id="ra" placeholder="Ваше имя (например, Марат)">
-<div class="stars-in" id="stars">★★★★★</div>
-      <textarea id="rx" rows="3" placeholder="Ваш отзыв о работе сервиса..."></textarea>
-      <div style="display:flex;gap:8px;margin-top:12px">
+<div class="modal" id="mR">
+    <div style="background:#fff;color:#0f172a;padding:22px;border-radius:16px;width:92%;max-width:440px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px">
+      <h3 id="mRT" style="margin:0 0 4px;font-size:18px">Оставить отзыв</h3>
+      <select id="rProdSel" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a"></select>
+      <input id="ra" placeholder="Ваше имя (например, Марат)" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a">
+      <div class="stars-in" id="stBox" style="font-size:24px;letter-spacing:4px">★★★★★</div>
+      <textarea id="rx" rows="3" placeholder="Ваш отзыв о работе сервиса..." style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-family:inherit"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px">
         <button class="btn b-main" style="flex:1" onclick="saveR()">Сохранить отзыв</button>
         <button class="btn b-sec" onclick="cls()">Отмена</button>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="mProd">
-    <div class="mbox">
-      <h3 id="mpTitle" style="margin-top:0">Новая карточка товара</h3>
-      <input id="pName" placeholder="Название продукта / сервиса">
-      <select id="pCat">
+  <div class="modal" id="mP">
+    <div style="background:#fff;color:#0f172a;padding:22px;border-radius:16px;width:92%;max-width:440px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px">
+      <h3 id="mPT" style="margin:0 0 4px;font-size:18px">Карточка продукта</h3>
+      <input id="pc" placeholder="Код (например, TIT-05)" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a">
+      <input id="pn" placeholder="Название продукта / сервиса" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a">
+      <select id="pcat" style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a">
         <option value="Сервисы АЗС">Сервисы АЗС</option>
         <option value="1С и АСУ">1С и АСУ</option>
         <option value="ТАНЕКО">ТАНЕКО</option>
         <option value="Корп. ПО">Корп. ПО</option>
       </select>
-      <textarea id="pDesc" rows="3" placeholder="Краткое описание функционала..."></textarea>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn b-main" style="flex:1" onclick="saveProd()">Сохранить карточку</button>
-        <button class="btn b-sec" onclick="closeModal('mProd')">Отмена</button>
+      <textarea id="pd" rows="3" placeholder="Краткое описание функционала..." style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-family:inherit"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn b-main" style="flex:1" onclick="saveP()">Сохранить карточку</button>
+        <button class="btn b-sec" onclick="cls()">Отмена</button>
       </div>
     </div>
   </div>
 
   <div class="modal" id="mRep">
-    <div class="mbox">
-      <h3 style="margin-top:0">Ответ представителя ТатИТнефть</h3>
-      <textarea id="repT" rows="3" placeholder="Текст официального ответа..."></textarea>
-      <div style="display:flex;gap:8px;margin-top:12px">
+    <div style="background:#fff;color:#0f172a;padding:22px;border-radius:16px;width:92%;max-width:440px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px">
+      <h3 style="margin:0 0 4px;font-size:18px">Ответ представителя ТатИТнефть</h3>
+      <textarea id="repT" rows="3" placeholder="Текст официального ответа..." style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-family:inherit"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px">
         <button class="btn b-main" style="flex:1" onclick="saveRep()">Отправить ответ</button>
-        <button class="btn b-sec" onclick="closeModal('mRep')">Отмена</button>
+        <button class="btn b-sec" onclick="cls()">Отмена</button>
       </div>
     </div>
   </div>
