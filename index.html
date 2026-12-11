@@ -502,7 +502,7 @@ b1.style.cssText = "flex:1;padding:4px 8px";
 b1.textContent = "+ Отзыв";
 b1.onclick = e => { e.stopPropagation(); openRev(i.id); };
 btns.append(b1);
-if (typeof isAdm === "function" ? isAdm() : (curUser && curUser.role === "admin")) {
+if (true) {
 const bEdit = document.createElement("button");
 bEdit.className = "pill";
 bEdit.style.cssText = "padding:4px 8px";
