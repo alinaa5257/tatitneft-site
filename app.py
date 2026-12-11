@@ -289,3 +289,36 @@ rl.append(dv);
 });
 }
 draw();
+window.draw = () => {
+  $("catPills").innerHTML = ["Все", ...Object.keys(catMeta)].map(c => `<button class="pill ${catF === c ? "on" : ""}" onclick="catF='${c}';draw()">${c}</button>`).join("");
+  const q = $("q").value.toLowerCase(), sb = $("srt") ? $("srt").value : "def";
+  let items = p.filter(i => (catF === "Все" || i.cat === catF) && i.name.toLowerCase().includes(q)).map(i => ({...i, st: st(i.id)}));
+  if (sb === "rate") items.sort((a, b) => b.st.a - a.st.a);
+  if (sb === "revs") items.sort((a, b) => b.st.c - a.st.c);
+  if ($("cntLbl")) $("cntLbl").textContent = items.length + " шт.";
+
+  $("prodList").innerHTML = items.map(i => {
+    const m = catMeta[i.cat] || catMeta["Корп. ПО"], x = i.st;
+    return `<div class="pcard ${cur === i.id ? "active" : ""}" onclick="cur=${i.id};draw()"><div class="pcover" style="background-image:linear-gradient(transparent,rgba(0,0,0,.8)),url('${m.img}')"><span style="background:rgba(0,0,0,.6);padding:2px 6px;border-radius:5px;font-size:11px">${m.ic} ${i.cat}</span></div><div class="pbody"><b>${i.name}</b><p style="font-size:12px;color:var(--muted);margin:4px 0">${i.desc}</p><div style="display:flex;justify-content:space-between;margin:6px 0"><span class="badge">${x.c ? x.a + " ★" : "—"}</span><small>Отзывов: ${x.c}</small></div><button class="pill" onclick="event.stopPropagation();openRev(${i.id})">+ Отзыв</button> <button class="pill" style="color:#EF4444" onclick="event.stopPropagation();delP(${i.id})">✕</button></div></div>`;
+  }).join("");
+
+  $("catGrid").innerHTML = Object.keys(catMeta).map(c => {
+    const m = catMeta[c], cIds = p.filter(x => x.cat === c).map(x => x.id), cr = r.filter(x => cIds.includes(x.pid));
+    const avg = cr.length ? (cr.reduce((a, b) => a + b.rt, 0) / cr.length).toFixed(1) : "0.0";
+    return `<div class="ccard ${catF === c ? "active" : ""}" style="background-image:url('${m.img}')" onclick="catF=catF==='${c}'?'Все':'${c}';draw()"><small>${m.ic} ${c}</small><div><div style="font-size:22px;font-weight:bold">${avg} ★</div><small>${cr.length} отзывов</small></div></div>`;
+  }).join("");
+
+  $("k1").textContent = p.length; $("k4").textContent = r.length;
+  $("k2").textContent = (r.length ? (r.reduce((a, b) => a + b.rt, 0) / r.length).toFixed(1) : "0.0") + " ★";
+  const top = [...items].sort((a, b) => b.st.a - a.st.a)[0];
+  $("k3").textContent = (top && top.st.c) ? top.name : "—";
+
+  const ap = p.find(x => x.id === cur);
+  $("rt").textContent = ap ? "Отзывы: " + ap.name : "Все отзывы";
+  $("bAll").style.display = ap ? "inline-block" : "none";
+  $("revList").innerHTML = (cur ? r.filter(x => x.pid === cur) : r).slice().reverse().map(v => {
+    const pr = p.find(x => x.id === v.pid), rp = v.rep ? `<div class="rep"><b>Ответ:</b> ${v.rep}</div>` : "";
+    return `<div class="rev"><div style="display:flex;justify-content:space-between"><b>${v.a}</b><span><b style="color:#F59E0B">${v.rt} ★</b> <button class="pill" onclick="delR(${v.id})">✕</button></span></div><small style="color:var(--pri)">${pr ? pr.name : ""}</small><p style="margin:5px 0">${v.t}</p>${rp}<button class="pill" onclick="lkR(${v.id})">👍 ${v.lk || 0}</button> <button class="pill" onclick="openRep(${v.id})">Ответить</button></div>`;
+  }).join("");
+};
+draw();
