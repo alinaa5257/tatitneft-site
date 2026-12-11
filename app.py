@@ -205,7 +205,7 @@ function draw() {
     big.style.cssText = "font-size:24px;font-weight:800";
     big.textContent = avg + " ★";
     const sub = document.createElement("small");
-Используйте код с осторожностью.
+
 sub.textContent = cr.length + " отзывов в категории";
 const pb = document.createElement("div");
 pb.className = "pbar";
