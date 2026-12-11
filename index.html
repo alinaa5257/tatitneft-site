@@ -169,7 +169,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
       <h3 id="mRT" style="margin-top:0">Оставить отзыв</h3>
       <select id="rProdSel"></select>
       <input id="ra" placeholder="Ваше имя (например, Марат)">
-      <div class="stars-in" id="stBox">★★★★★</div>
+<div class="stars-in" id="stars">★★★★★</div>
       <textarea id="rx" rows="3" placeholder="Ваш отзыв о работе сервиса..."></textarea>
       <div style="display:flex;gap:8px;margin-top:12px">
         <button class="btn b-main" style="flex:1" onclick="saveR()">Сохранить отзыв</button>
@@ -294,8 +294,9 @@ if (el) el.classList.add("on");
 savePrefs();
 }
 function pStar(v) {
-rVal = v;
-document.querySelectorAll("#sBox span").forEach(s => s.classList.toggle("on", +s.dataset.v <= v));
+  rVal = v;
+  const box = document.getElementById("sBox") || document.getElementById("stBox") || document.getElementById("stars");
+  if (box) box.innerHTML = [1, 2, 3, 4, 5].map(i => '<span style="cursor:pointer;color:' + (i <= v ? '#F59E0B' : '#CBD5E1') + '" onclick="pStar(' + i + ')">★</span>').join("");
 }
 function save() {
 localStorage.setItem("tit_idx_p", JSON.stringify(p));
