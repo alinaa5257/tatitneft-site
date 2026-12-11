@@ -2,106 +2,147 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ООО ТатИТнефть — Интеграция отзывов и карточек</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #F4F6F9; color: #1E293B; margin: 0; }
-  .top { background: #fff; padding: 15px 24px; border-bottom: 3px solid #007A3D; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .wrap { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
-  .kpi, .box { background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #E2E8F0; }
-  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
-  @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
-  button { background: #007A3D; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-  button.sec { background: #E2E8F0; color: #1E293B; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 10px 6px; border-bottom: 1px solid #E2E8F0; text-align: left; }
-  .badge { background: #E6F4EC; color: #007A3D; padding: 3px 8px; border-radius: 10px; font-weight: bold; }
-  .rev { background: #F8FAFC; border: 1px solid #E2E8F0; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 15px; }
-  .mcard { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 360px; }
-  input, select, textarea { width: 100%; padding: 8px; margin: 5px 0 10px; border: 1px solid #CBD5E1; border-radius: 6px; box-sizing: border-box; }
+:root{--bg:#F4F6F9;--card:#FFF;--text:#1E293B;--muted:#64748B;--border:#E2E8F0;--sub:#F8FAFC;--act:#F0FDF4;--sec:#E2E8F0;--sect:#1E293B;--pri:#007A3D;--bdg:#E6F4EC}
+body.dark{--bg:#0F172A;--card:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--border:#334155;--sub:#0F172A;--act:#064E3B;--sec:#334155;--sect:#F1F5F9;--pri:#10B981;--bdg:#064E3B}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;transition:.2s}
+.top{background:var(--card);padding:14px 24px;border-bottom:3px solid var(--pri);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-ic{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#007A3D,#10B981);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
+.wrap{max-width:1220px;margin:20px auto;padding:0 15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:20px}
+.kpi,.box{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+button{background:var(--pri);color:#fff;border:none;padding:8px 13px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px}
+button.sec{background:var(--sec);color:var(--sect)}
+button.mini{padding:4px 7px;font-size:12px}
+button.del{background:transparent;color:#EF4444;padding:3px 6px;font-size:12px}
+button.del:hover{background:rgba(239,68,68,.15)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 6px;border-bottom:1px solid var(--border);text-align:left}
+tr.active-row{background:var(--act)}
+.pcell{display:flex;align-items:center;gap:10px}
+.picon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:#fff}
+.plink{cursor:pointer;color:var(--text)}.plink:hover{color:var(--pri);text-decoration:underline}
+.badge{background:var(--bdg);color:var(--pri);padding:4px 9px;border-radius:12px;font-weight:bold;white-space:nowrap}
+.rev{background:var(--sub);border:1px solid var(--border);padding:11px;border-radius:10px;margin-bottom:9px}
+.rev.pinned{border-left:4px solid #F59E0B}
+.av{width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;margin-right:7px;flex-shrink:0}
+.rep{margin-top:8px;padding:8px 10px;border-left:3px solid var(--pri);background:var(--bdg);border-radius:4px;font-size:12.5px}
+.bars{background:var(--sub);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.bline{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
+.bbg{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:#F59E0B}
+.tbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;padding:15px;z-index:100}
+.mcard{background:var(--card);color:var(--text);padding:20px;border-radius:12px;width:100%;max-width:400px;border:1px solid var(--border)}
+input,select,textarea{width:100%;padding:8px;margin:5px 0 10px;border:1px solid var(--border);border-radius:6px;box-sizing:border-box;background:var(--sub);color:var(--text)}
+.stars{display:flex;gap:6px;font-size:26px;cursor:pointer;margin:4px 0 10px;user-select:none}
+.stars span{color:var(--border)}.stars span.on{color:#F59E0B}
+  #toast{position:fixed;bottom:20px;right:20px;background:var(--pri);color:#fff;padding:10px 18px;border-radius:8px;font-weight:bold;font-size:13px;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media print{.top button,.tbar,#rF,td:last-child,th:last-child{display:none!important}}
 </style>
 </head>
 <body>
 <div class="top">
-  <b style="color:#007A3D; font-size:18px;">ООО «ТатИТнефть» | Модуль карточек и отзывов</b>
-  <button onclick="document.getElementById('mA').style.display='flex'">+ Добавить карточку</button>
+  <div class="logo"><div class="logo-ic">ТИТ</div><b style="color:var(--pri);font-size:18px">ООО «ТатИТнефть» | Модуль карточек и отзывов</b></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="sec" id="thBtn" onclick="togTheme()">🌙 Тёмная</button>
+    <button class="sec" onclick="window.print()">🖨️ Печать</button>
+    <button class="sec" onclick="expCSV()">📊 Excel</button>
+    <button class="sec" onclick="expJSON()">📥 JSON</button>
+    <button class="sec" onclick="rst()">Сбросить</button>
+    <button onclick="opP(null)">+ Добавить карточку</button>
+  </div>
 </div>
 <div class="wrap">
   <div class="kpis">
-    <div class="kpi"><small>Всего карточек</small><h2 id="k1" style="margin:5px 0">0</h2></div>
-    <div class="kpi"><small>Средний рейтинг</small><h2 id="k2" style="margin:5px 0">0.0 ★</h2></div>
-    <div class="kpi"><small>Всего отзывов</small><h2 id="k3" style="margin:5px 0">0</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">📦 Всего карточек</small><h2 id="k1" style="margin:5px 0">0</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">⭐ Средний рейтинг</small><h2 id="k2" style="margin:5px 0">0.0 ★</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">💬 Всего отзывов</small><h2 id="k3" style="margin:5px 0">0</h2></div>
+    <div class="kpi"><small style="color:var(--muted)">✅ Ответов поддержки</small><h2 id="k4" style="margin:5px 0">0</h2></div>
   </div>
   <div class="grid">
     <div class="box" style="overflow-x:auto">
-      <h3 style="margin-top:0">Карточки продуктов</h3>
-      <input id="q" placeholder="Поиск..." oninput="draw()">
-      <table><thead><tr><th>Название</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+      <h3 style="margin-top:0">Карточки продуктов <small style="font-weight:normal;color:var(--muted)">(нажмите на название для аналитики)</small></h3>
+      <div class="tbar">
+        <input id="q" placeholder="🔍 Поиск по названию или коду..." oninput="draw()" style="flex:2;margin:0;min-width:140px">
+        <select id="catF" onchange="draw()" style="flex:1;margin:0;min-width:130px">
+          <option value="all">Все категории</option><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option>
+        </select>
+        <select id="srt" onchange="draw()" style="flex:1;margin:0;min-width:140px">
+          <option value="def">По умолчанию</option><option value="rate">Высокий рейтинг</option><option value="revs">Больше отзывов</option>
+        </select>
+      </div>
+      <table><thead><tr><th>Продукт / Сервис</th><th>Категория</th><th>Рейтинг</th><th>Отзывы</th><th>Действия</th></tr></thead><tbody id="tb"></tbody></table>
     </div>
     <div class="box">
-      <h3 id="rt" style="margin-top:0">Отзывы</h3>
-      <div id="rl" style="max-height:380px; overflow-y:auto"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px">
+        <h3 id="rt" style="margin:0;font-size:16px">Все отзывы</h3>
+        <button id="bAll" class="sec mini" style="display:none" onclick="cur=null;draw()">Все товары</button>
+      </div>
+      <div id="bars" class="bars" style="display:none"></div>
+      <select id="rF" onchange="draw()" style="margin:0 0 10px;padding:6px;font-size:13px">
+        <option value="all">Все оценки</option><option value="pos">Положительные (4–5 ★)</option><option value="crit">Критические (1–3 ★)</option><option value="norep">Без ответа поддержки</option>
+      </select>
+      <div id="rl" style="max-height:390px;overflow-y:auto"></div>
     </div>
   </div>
 </div>
-
-<div class="modal" id="mR"><div class="mcard">
-  <h3>Оставить отзыв</h3>
+<div class="modal" id="mR"><div class="mcard"><h3 id="mRT" style="margin-top:0">Оставить отзыв</h3>
   <input id="ra" placeholder="Ваше имя">
-  <select id="rr"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
+  <div class="stars" id="sBox"><span data-v="1" class="on" onclick="pStar(1)">★</span><span data-v="2" class="on" onclick="pStar(2)">★</span><span data-v="3" class="on" onclick="pStar(3)">★</span><span data-v="4" class="on" onclick="pStar(4)">★</span><span data-v="5" class="on" onclick="pStar(5)">★</span></div>
   <textarea id="rx" rows="3" placeholder="Комментарий..."></textarea>
   <button onclick="addR()">Опубликовать</button> <button class="sec" onclick="cls()">Отмена</button>
 </div></div>
-
-<div class="modal" id="mA"><div class="mcard">
-  <h3>Новая карточка</h3>
-  <input id="pn" placeholder="Название">
+<div class="modal" id="mA"><div class="mcard"><h3 id="mAT" style="margin-top:0">Новая карточка</h3>
+  <input id="pn" placeholder="Название продукта">
   <select id="pc"><option>Сервисы АЗС</option><option>1С и АСУ</option><option>TANECO</option><option>Корп. ПО</option></select>
   <textarea id="pd" rows="2" placeholder="Описание"></textarea>
-  <button onclick="addP()">Создать</button> <button class="sec" onclick="cls()">Отмена</button>
+  <button onclick="saveP()">Сохранить</button> <button class="sec" onclick="cls()">Отмена</button>
 </div></div>
-
+<div class="modal" id="mRep"><div class="mcard"><h3 style="margin-top:0">Ответ представителя ТатИТнефть</h3>
+  <textarea id="repT" rows="3" placeholder="Официальный ответ..."></textarea>
+  <button onclick="saveRep()">Отправить</button> <button class="sec" onclick="cls()">Отмена</button>
+</div></div>
+<div class="modal" id="mInf"><div class="mcard"><h3 id="infT" style="margin-top:0">Паспорт</h3>
+  <div id="infB" style="font-size:13.5px;line-height:1.5;margin-bottom:14px"></div>
+  <button class="sec" onclick="cls()">Закрыть</button>
+</div></div>
+<div id="toast"></div>
 <script>
-const initP = [
-  {id: 1, cat: "Сервисы АЗС", name: "Мобильное приложение АЗС Татнефть", desc: "Бесконтактная заправка и бонусная карта."},{id: 2, cat: "1С и АСУ", name: "Модуль 1С:УАТ Нефтесервис", desc: "Учёт путевых листов, ГСМ и мониторинг техники."},
-  {id: 3, cat: "TANECO", name: "Моторное масло TANECO Premium 5W-40", desc: "Синтетическое моторное масло для двигателей."},
-  {id: 4, cat: "Корп. ПО", name: "Корпоративный портал ИТ-поддержки", desc: "Единое окно обращений сотрудников Татнефть."}
+const catStyle={"Сервисы АЗС":{ic:"⛽",bg:"linear-gradient(135deg,#007A3D,#059669)"},"1С и АСУ":{ic:"⚙️",bg:"linear-gradient(135deg,#0284C7,#2563EB)"},"TANECO":{ic:"🛢️",bg:"linear-gradient(135deg,#D97706,#EA580C)"},"Корп. ПО":{ic:"💻",bg:"linear-gradient(135deg,#4F46E5,#7C3AED)"}};
+const iP=[
+  {id:1,code:"TIT-01",cat:"Сервисы АЗС",name:"Мобильное приложение АЗС Татнефть",desc:"Бесконтактная заправка и бонусная карта."},
+  {id:2,code:"TIT-02",cat:"1С и АСУ",name:"Модуль 1С:УАТ Нефтесервис",desc:"Учёт путевых листов, ГСМ и мониторинг техники."},
+  {id:3,code:"TIT-03",cat:"TANECO",name:"Моторное масло TANECO Premium 5W-40",desc:"Синтетическое моторное масло для двигателей."},
+  {id:4,code:"TIT-04",cat:"Корп. ПО",name:"Корпоративный портал ИТ-поддержки",desc:"Единое окно обращений сотрудников Татнефть."}
 ];
-const initR = [
-  {pid: 1, a: "Рустем Галеев", rt: 5, t: "Удобно заправляться не выходя из машины.", dt: "02.12.2026"},
-  {pid: 1, a: "Елена Соколова", rt: 4, t: "Отличное приложение, бонусы приходят сразу.", dt: "05.12.2026"},
-  {pid: 2, a: "Марат Хабибуллин", rt: 5, t: "Обработка путевых листов ускорилась в 3 раза.", dt: "28.11.2026"},
-  {pid: 3, a: "Дмитрий Волков", rt: 5, t: "Отличный запуск двигателя в морозы.", dt: "01.12.2026"},
-  {pid: 4, a: "Алина Миннуллина", rt: 5, t: "Понятный интерфейс, заявки решаются быстро.", dt: "07.12.2026"}
+const iR=[
+  {id:101,pid:1,a:"Рустем Галеев",rt:5,t:"Удобно заправляться не выходя из машины.",dt:"02.12.2026",lk:4,pin:true,rep:"Благодарим за отзыв! Рады, что сервис экономит ваше время."},{id:102,pid:1,a:"Елена Соколова",rt:4,t:"Отличное приложение, бонусы приходят сразу.",dt:"05.12.2026",lk:2,pin:false,rep:""},
+{id:103,pid:2,a:"Марат Хабибуллин",rt:5,t:"Обработка путевых листов ускорилась в 3 раза.",dt:"28.11.2026",lk:7,pin:false,rep:""},
+{id:104,pid:3,a:"Дмитрий Волков",rt:5,t:"Отличный запуск двигателя в морозы.",dt:"01.12.2026",lk:5,pin:false,rep:""},
+{id:105,pid:4,a:"Алина Миннуллина",rt:5,t:"Понятный интерфейс, заявки решаются быстро.",dt:"07.12.2026",lk:3,pin:false,rep:"Спасибо за обратную связь!"}
 ];
-let p = JSON.parse(localStorage.getItem('tit_gh_p')) || initP;
-let r = JSON.parse(localStorage.getItem('tit_gh_r')) || initR;
-let cur = null;
-
-function save() { localStorage.setItem('tit_gh_p', JSON.stringify(p)); localStorage.setItem('tit_gh_r', JSON.stringify(r)); }
-function st(id) { const l = r.filter(x => x.pid === id); return l.length ? {a: (l.reduce((s, x) => s + x.rt, 0) / l.length).toFixed(1), c: l.length} : {a: 0, c: 0}; }
-
-function draw() {
-  document.getElementById('k1').innerText = p.length;
-  document.getElementById('k3').innerText = r.length;
-  const s = r.reduce((a, b) => a + b.rt, 0);
-  document.getElementById('k2').innerText = (r.length ? (s / r.length).toFixed(1) : '0.0') + ' ★';
-  const q = document.getElementById('q').value.toLowerCase();
-  document.getElementById('tb').innerHTML = p.filter(item => item.name.toLowerCase().includes(q)).map(item => {
-    const x = st(item.id);
-    return `<tr><td><b>${item.name}</b><br><small>${item.desc}</small></td><td>${item.cat}</td><td><span class="badge">${x.c ? x.a + ' ★' : '—'}</span></td><td>${x.c}</td><td><button class="sec" onclick="opR(${item.id})">+ Отзыв</button></td></tr>`;
-  }).join('');
-  const l = cur ? r.filter(x => x.pid === cur) : r;
-  document.getElementById('rl').innerHTML = l.slice().reverse().map(rev => `<div class="rev"><b>${rev.a}</b> — <b style="color:#F59E0B">${rev.rt} ★</b><p style="margin:4px 0">${rev.t}</p><small>${rev.dt}</small></div>`).join('');
+let p=JSON.parse(localStorage.getItem('tit_gh_p'))||JSON.parse(JSON.stringify(iP));
+let r=JSON.parse(localStorage.getItem('tit_gh_r'))||JSON.parse(JSON.stringify(iR));
+let cur=null,repId=null,edId=null,rateVal=5;
+  return <div class="rev ${v.pin?'pinned':''}"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center"><span class="av">${ini}</span><b>${v.pin?'📌 ':''}${v.a}</b></div><div><b style="color:#F59E0B;margin-right:4px">${v.rt} ★</b><button class="sec mini" title="Закрепить" onclick="pinR(${v.id})">📌</button> <button class="del" onclick="delR(${v.id})">✕</button></div></div><small style="color:var(--pri);display:block;margin-top:4px">${pr?pr.name:''}</small><p style="margin:5px 0;font-size:13px">${v.t}</p>${rp}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><small style="color:var(--muted)">${v.dt}</small><div style="display:flex;gap:6px"><button class="sec mini" onclick="lkR(${v.id})">👍 ${v.lk||0}</button><button class="sec mini" onclick="opRep(${v.id})">Ответить</button></div></div></div>;
+}).join(''):'Отзывов нет.';
 }
-
-function opR(id) { cur = id; document.getElementById('mR').style.display='flex'; draw(); }
-function cls() { document.getElementById('mR').style.display='none'; document.getElementById('mA').style.display='none'; }
-function addR() { const t = document.getElementById('rx').value.trim(); if (!t) return; r.push({pid: cur, a: document.getElementById('ra').value || 'Сотрудник', rt: +document.getElementById('rr').value, t: t, dt: new Date().toLocaleDateString('ru-RU')}); save(); document.getElementById('rx').value = ''; cls(); draw(); }
-function addP() { const n = document.getElementById('pn').value.trim(); if (!n) return; p.push({id: Date.now(), cat: document.getElementById('pc').value, name: n, desc: document.getElementById('pd').value || 'Описание'}); save(); document.getElementById('pn').value = ''; cls(); draw(); }
+function opR(id){cur=id;pStar(5);const pr=p.find(x=>x.id===id);document.getElementById('mRT').innerText='Отзыв: '+(pr?pr.name:'');document.getElementById('mR').style.display='flex';draw();}
+function opRep(id){repId=id;const v=r.find(x=>x.id===id);document.getElementById('repT').value=v?(v.rep||''):'';document.getElementById('mRep').style.display='flex';}
+function shInf(id){const pr=p.find(x=>x.id===id),x=st(id),cs=catStyle[pr.cat]||{ic:"📦"};document.getElementById('infT').innerText=cs.ic+' '+pr.name;document.getElementById('infB').innerHTML=<b>Код:</b> ${pr.code||'TIT'}<br><b>Категория:</b> ${pr.cat}<br><b>Описание:</b> ${pr.desc}<br><b>Рейтинг:</b> ${x.a} ★ (${x.c} отзывов)<br><b>Статус:</b> Синхронизировано;document.getElementById('mInf').style.display='flex';} function opP(id){edId=id;if(id){const pr=p.find(x=>x.id===id);document.getElementById('mAT').innerText='Редактировать';document.getElementById('pn').value=pr.name;document.getElementById('pc').value=pr.cat;document.getElementById('pd').value=pr.desc;}else{document.getElementById('mAT').innerText='Новая карточка';document.getElementById('pn').value='';document.getElementById('pd').value='';}document.getElementById('mA').style.display='flex';}
+function cls(){['mR','mA','mRep','mInf'].forEach(i=>document.getElementById(i).style.display='none');}
+function addR(){const t=document.getElementById('rx').value.trim();if(!t)return alert('Введите отзыв');r.push({id:Date.now(),pid:cur,a:document.getElementById('ra').value.trim()||'Сотрудник',rt:rateVal,t:t,dt:new Date().toLocaleDateString('ru-RU'),lk:0,pin:false,rep:''});save();document.getElementById('rx').value='';cls();draw();msg('Отзыв опубликован и рейтинг пересчитан');}
+function saveRep(){const v=r.find(x=>x.id===repId);if(v)v.rep=document.getElementById('repT').value.trim();save();cls();draw();msg('Ответ сохранён');}
+function lkR(id){const v=r.find(x=>x.id===id);if(v)v.lk=(v.lk||0)+1;save();draw();}
+function pinR(id){const v=r.find(x=>x.id===id);if(v)v.pin=!v.pin;save();draw();}
+function delR(id){r=r.filter(x=>x.id!==id);save();draw();msg('Отзыв удалён');}
+function delP(id){if(!confirm('Удалить карточку и её отзывы?'))return;p=p.filter(x=>x.id!==id);r=r.filter(x=>x.pid!==id);if(cur===id)cur=null;save();draw();msg('Карточка удалена');}
+function saveP(){const n=document.getElementById('pn').value.trim();if(!n)return alert('Введите название');if(edId){const pr=p.find(x=>x.id===edId);pr.name=n;pr.cat=document.getElementById('pc').value;pr.desc=document.getElementById('pd').value.trim()||'Описание';msg('Карточка обновлена');}else{p.push({id:Date.now(),code:'TIT-0'+(p.length+1),cat:document.getElementById('pc').value,name:n,desc:document.getElementById('pd').value.trim()||'Описание'});msg('Карточка создана');}save();cls();draw();}
+function rst(){localStorage.removeItem('tit_gh_p');localStorage.removeItem('tit_gh_r');p=JSON.parse(JSON.stringify(iP));r=JSON.parse(JSON.stringify(iR));cur=null;draw();msg('Демо-данные восстановлены');}
 draw();
-</script>
-</body>
-</html>
