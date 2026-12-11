@@ -126,19 +126,42 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 <div class="wrap">
   <div class="bar">
     <input id="q" placeholder="🔍 Поиск по названию, коду или описанию..." oninput="savePrefs();draw()" style="flex:2;min-width:160px">
-    <select id="srt" onchange="savePrefs();draw()" style="flex:1;min-width:140px">
-Используйте код с осторожностью.
-По умолчанию
-Высокий рейтинг
-Больше отзывов
-По алфавиту (А–Я)
+   <select id="srt" onchange="savePrefs();draw()" style="flex:1;min-width:140px">
+        <option value="def">По умолчанию</option>
+        <option value="rat">Высокий рейтинг</option>
+        <option value="rev">Больше отзывов</option>
+        <option value="nam">По алфавиту (А–Я)</option>
+      </select>
+      <button class="btn b-main" onclick="openRev()">+ Добавить отзыв</button>
+    </div>
 
+    <div class="cat-grid" id="catGrid"></div>
 
-+ ДОБАВИТЬ ОТЗЫВ
-Всего карточек0Сохранено в каталоге
-Средний рейтинг0.0 ★Интегрированный балл
-Лидер рейтинга—Нет оценок
-Всего отзывов0Синхронизировано
+    <div class="kpis">
+      <div class="kpi"><small>Всего карточек</small><h3 id="k1">0</h3><small>Сохранено в каталоге</small></div>
+      <div class="kpi"><small>Средний рейтинг</small><h3 id="k2">0.0 ★</h3><small>Интегрированный балл</small></div>
+      <div class="kpi"><small>Лидер рейтинга</small><h3 id="k3" style="font-size:17px">—</h3><small id="k3s">Нет оценок</small></div>
+      <div class="kpi"><small>Всего отзывов</small><h3 id="k4">0</h3><small id="k4s">Синхронизировано</small></div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;font-size:16px">Каталог продуктов и сервисов</h3>
+          <small id="cntLbl" style="color:var(--muted)"></small>
+        </div>
+        <div class="pgrid" id="prodList"></div>
+      </div>
+
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 id="rt" style="margin:0;font-size:16px">Все отзывы</h3>
+          <button class="pill" id="bAll" style="display:none;padding:4px 10px" onclick="cur=null;draw()">Все товары</button>
+        </div>
+        <div class="dist-box" id="distBox"></div>
+        <div id="revList" style="max-height:440px;overflow-y:auto"></div>
+      </div>
+    </div>
 Каталог продуктов и сервисов
 
 
