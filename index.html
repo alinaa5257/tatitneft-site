@@ -454,16 +454,6 @@ r = JSON.parse(JSON.stringify(iR));
 cur = null; catF = "Все"; savePrefs(); draw(); msg("Данные сброшены");
 }
 function draw() {
-const isAdm = session && session.role === "admin";
-const cp = document.getElementById("catPills");
-cp.innerHTML = "";
-["Все", ...Object.keys(catMeta)].forEach(c => {
-const b = document.createElement("button");
-b.className = "pill" + (catF === c ? " on" : "");
-b.textContent = c;
-b.onclick = () => { catF = c; savePrefs(); draw(); };
-cp.append(b);
-});
 const q = (document.getElementById("q")?.value || "").toLowerCase();
 const sb = document.getElementById("srt")?.value || "def";
 let items = p.filter(i => (catF === "Все" || i.cat === catF) && (
