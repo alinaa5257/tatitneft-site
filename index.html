@@ -550,7 +550,7 @@ let baseRevs = cur ? r.filter(x => x.pid === cur) : r;
 const db = document.getElementById("distBox");
 db.innerHTML = [5, 4, 3, 2, 1].map(star => {const cnt = baseRevs.filter(x => x.rt === star).length;
 const pct = baseRevs.length ? Math.round((cnt / baseRevs.length) * 100) : 0;
-return <div class="dist-row"><span style="width:26px">${star} ★</span><div class="dist-bar"><div class="dist-fill" style="width:${pct}%"></div></div><span style="width:24px;text-align:right;color:var(--muted)">${cnt}</span></div>;
+return '<div class="dist-row"><span style="width:26px">' + star + ' ★</span><div class="dist-bar"><div class="dist-fill" style="width:' + pct + '%"></div></div><span style="width:24px;text-align:right;color:var(--muted)">' + cnt + '</span></div>';
 }).join("");
 let l = [...baseRevs];
 const rf = document.getElementById("rF").value;
@@ -562,7 +562,7 @@ if (rq) l = l.filter(x => x.t.toLowerCase().includes(rq) || x.a.toLowerCase().in
 const rl = document.getElementById("revList");
 rl.innerHTML = "";
 if (!l.length) {
-rl.innerHTML = <p style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">Отзывы не найдены</p>;
+rl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">Отзывы не найдены</p>';
 return;
 }
 l.slice().reverse().forEach(v => {
