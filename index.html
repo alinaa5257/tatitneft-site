@@ -304,7 +304,7 @@ function openRev(pid = null, revId = null) {
 if (!p.length) return alert("Сначала создайте хотя бы одну карточку товара");
 editRevId = revId;
 const sel = document.getElementById("rProdSel");
-sel.innerHTML = p.map(x => <option value="${x.id}">${x.code} — ${x.name}</option>).join("");
+sel.innerHTML = p.map(x => '<option value="' + x.id + '">' + x.code + ' - ' + x.name + '</option>').join("");
 if (revId) {
 const rv = r.find(x => x.id === revId);
 document.getElementById("mRT").textContent = "Редактировать отзыв";
