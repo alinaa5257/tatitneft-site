@@ -132,7 +132,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
         <option value="rev" style="color:#0f172a;background:#fff">Больше отзывов</option>
         <option value="nam" style="color:#0f172a;background:#fff">По алфавиту (А–Я)</option>
       </select>
-      <button class="btn b-main" onclick="openRev()">+ Добавить отзыв</button>
+  <button class="btn b-main" onclick="openRev()" style="background:linear-gradient(135deg,#009A44,#006B38);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,154,68,.3)">+ Добавить отзыв</button>
     </div>
 
     <div class="cat-grid" id="catGrid"></div>
@@ -282,11 +282,10 @@ e.style.display = "block";
 setTimeout(() => e.style.display = "none", 2400);
 }
 function savePrefs() {
-prefs.theme = document.body.className;
-prefs.catF = catF;
-prefs.srt = document.getElementById("srt").value;
-prefs.rF = document.getElementById("rF").value;
-prefs.q = document.getElementById("q").value;localStorage.setItem("tit_idx_prefs", JSON.stringify(prefs));
+  prefs.q = document.getElementById("q")?.value || "";
+  prefs.srt = document.getElementById("srt")?.value || "def";
+  prefs.rF = document.getElementById("rF")?.value || "all";
+  localStorage.setItem("tat_prefs", JSON.stringify(prefs));
 }
 function setTheme(t, el) {
 document.body.className = t;
